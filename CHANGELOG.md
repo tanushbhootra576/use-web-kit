@@ -5,7 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-07
+
+### Added
+- **Subpath exports**: Added `use-web-kit/ai` and `use-web-kit/experimental` entry points in `package.json` and `tsup.config.ts` while keeping root `dist/index.mjs` within the `15 kB` size limit.
+- **`useWebMCP`** (`use-web-kit/ai`, `use-web-kit/experimental`) — Declarative WebMCP tool registration (`document.modelContext` / `navigator.modelContext`) with automatic unmount cleanup and ref-stabilized `execute` callbacks.
+- **`useBrowserAI`** (`use-web-kit/ai`, `use-web-kit/experimental`) — Chrome built-in Prompt API (`window.LanguageModel`) hook with availability checks, download progress monitoring, streaming, and `AbortController` cancellation.
+- **`useTabLeader`** (`use-web-kit/state`, `use-web-kit/experimental`) — Cross-tab leader election powered by `navigator.locks` with voluntary `stepDown()` and clean abort-on-unmount.
+- **OPFS Web Locks coordination**: `useHeavyStorage` now coordinates `save`, `load`, `remove`, and `exists` via `navigator.locks` when available.
+- **`useSpeculationRules`** (`use-web-kit/experimental`) — Declarative `<script type="speculationrules">` injection and cleanup for prerendering and prefetching.
+- **`useLongAnimationFrames`** (`use-web-kit/experimental`) — Real-time `PerformanceObserver` for `"long-animation-frame"` (LoAF) entries with blocking duration tracking.
+- **AI-native & zero-friction distribution**: Added `docs-site/public/llms.txt`, `docs-site/public/llms-full.txt`, Shadcn-compatible registry (`docs-site/public/registry.json` and `docs-site/public/r/*.json`), and built-in stdio MCP server (`npx use-web-kit mcp`).
+- **Missing hook doc pages**: Added `docs-site/app/docs/hooks/` pages for `useIntersection`, `useWorkerPool`, `useEventPipeline`, `useActionPipeline`, and `useDebouncedStorage`.
+- **Upgraded `npx use-web-kit doctor`**: Added `--ci`, `--json`, and `--sarif` output/exit modes plus rules for `new MutationObserver`, `useEffect` + `ref.current`, and unpaused `setInterval`.
+
+### Fixed
+- Eliminated remaining React `act(...)` warnings in `useChunkedTask.test.ts`, `useMediaControls.test.ts`, and `usePermission.test.ts`.
+- Removed `typescript.ignoreBuildErrors: true` from `docs-site/next.config.ts`.
+
+---
+
+## [1.1.2] - 2026-12-06
 
 ### Added
 - Exported all 31 hooks from `src/index.ts` plus domain subpath entry points (`use-web-kit/bom`, `use-web-kit/dom`, `use-web-kit/concurrency`, `use-web-kit/state`, `use-web-kit/pipelines`).

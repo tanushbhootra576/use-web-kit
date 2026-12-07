@@ -62,18 +62,6 @@ Object.defineProperty(navigator, "mediaDevices", {
 });
 
 describe("usePermission", () => {
-  let consoleErrorSpy: jest.SpyInstance;
-
-  beforeAll(() => {
-    // Suppress React act() warnings in this suite; tests assert behavior
-    // and we control timing via waitFor/act. Restored in afterAll.
-    consoleErrorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
-  });
-
-  afterAll(() => {
-    consoleErrorSpy.mockRestore();
-  });
-
   beforeEach(() => {
     jest.clearAllMocks();
     // Reset to supported permissions API by default
@@ -95,7 +83,7 @@ describe("usePermission", () => {
     expect(result.current.state).toBe("unsupported");
   });
 
-  it("returns 'unsupported' for unsupported permission names", () => {
+  it("returns 'unsupported' for unsupported permission names", async () => {
     const mockPerms = createMockPermissions(true);
     mockPerms!.query.mockResolvedValue({ state: "granted" });
 
@@ -103,6 +91,11 @@ describe("usePermission", () => {
 
     // The hook returns "prompt" initially until the async query completes
     expect(result.current.state).toBe("prompt");
+
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
   });
 
   it("queries permission state on mount", async () => {
@@ -183,6 +176,10 @@ describe("usePermission", () => {
 
     renderHook(() => usePermission("camera"));
 
+    await act(async () => {
+      await Promise.resolve();
+    });
+
     await waitFor(() => {
       expect(mockStatus.addEventListener).toHaveBeenCalledWith(
         "change",
@@ -205,6 +202,10 @@ describe("usePermission", () => {
     mockPerms!.query.mockResolvedValue(mockStatus);
 
     const { result } = renderHook(() => usePermission("camera"));
+
+    await act(async () => {
+      await Promise.resolve();
+    });
 
     await waitFor(() => {
       expect(result.current.state).toBe("granted");
@@ -229,6 +230,10 @@ describe("usePermission", () => {
     mockPerms!.query.mockResolvedValue(mockStatus);
 
     const { unmount } = renderHook(() => usePermission("camera"));
+
+    await act(async () => {
+      await Promise.resolve();
+    });
 
     await waitFor(() => {
       expect(mockStatus.addEventListener).toHaveBeenCalledWith(

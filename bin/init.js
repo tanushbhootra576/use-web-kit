@@ -439,6 +439,27 @@ const DOCTOR_RULES = [
     pattern: /window\.addEventListener\s*\(\s*['"](?:scroll|resize)['"]/,
     replacement: 'useScrollProgress / useWindowSize',
     reason: 'Fires at up to 120Hz without RAF batching. Replace with RAF-coalesced singleton.'
+  },
+  {
+    id: 'O(N) MutationObserver',
+    pattern: /new\s+MutationObserver\s*\(/,
+    replacement: 'useSmartIntersection / React 19 callback ref',
+    reason: 'Creates 1 MutationObserver per component. Pool observers or use React 19 ref callbacks.'
+  },
+  {
+    id: 'Unpaused setInterval',
+    pattern: /\bsetInterval\s*\(/,
+    replacement: 'useAdaptivePolling',
+    reason: 'Continues firing in background tabs, wasting CPU and battery. Replace with visibility-aware useAdaptivePolling.'
+  }
+];
+
+const MULTILINE_DOCTOR_RULES = [
+  {
+    id: 'useEffect + ref.current',
+    pattern: /useEffect\s*\(\s*\(\s*\)\s*=>\s*\{[\s\S]{0,400}?\.current\b/g,
+    replacement: 'React 19 ref callback cleanup',
+    reason: 'Avoid useEffect + ref.current for DOM setup/observation; return a cleanup function directly from the ref callback.'
   }
 ];
 
@@ -464,16 +485,15 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
-function doctor(targetDir) {
+function scanDirectory(targetDir) {
   const root = path.resolve(process.cwd(), targetDir || '.');
-  console.log(`\n\x1b[32muse-web-kit doctor\x1b[0m — scanning ${root}\n`);
-
   const files = walkFiles(root);
   const findings = [];
 
   for (const filePath of files) {
-    const rel = path.relative(root, filePath);
-    const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+    const rel = path.relative(root, filePath).replace(/\\/g, '/');
+    const content = fs.readFileSync(filePath, 'utf8');
+    const lines = content.split(/\r?\n/);
     lines.forEach((line, idx) => {
       for (const rule of DOCTOR_RULES) {
         if (rule.pattern.test(line)) {
@@ -487,50 +507,140 @@ function doctor(targetDir) {
         }
       }
     });
+
+    for (const rule of MULTILINE_DOCTOR_RULES) {
+      rule.pattern.lastIndex = 0;
+      let match;
+      while ((match = rule.pattern.exec(content)) !== null) {
+        const lineNum = content.slice(0, match.index).split(/\r?\n/).length;
+        findings.push({
+          file: rel,
+          line: lineNum,
+          rule: rule.id,
+          replacement: rule.replacement,
+          reason: rule.reason
+        });
+      }
+    }
   }
 
-  console.log(`Scanned ${files.length} source files.\n`);
+  return { root, filesScanned: files.length, findingsCount: findings.length, findings };
+}
 
-  if (findings.length === 0) {
+function toSarif(scanResult) {
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'package.json'), 'utf8'));
+  const allRules = [...DOCTOR_RULES, ...MULTILINE_DOCTOR_RULES];
+  return {
+    $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
+    version: '2.1.0',
+    runs: [
+      {
+        tool: {
+          driver: {
+            name: 'use-web-kit doctor',
+            version: pkg.version,
+            rules: allRules.map((r) => ({
+              id: r.id,
+              shortDescription: { text: r.id },
+              fullDescription: { text: `${r.reason} Replace with ${r.replacement}.` },
+              defaultConfiguration: { level: 'warning' }
+            }))
+          }
+        },
+        results: scanResult.findings.map((f) => ({
+          ruleId: f.rule,
+          level: 'warning',
+          message: { text: `${f.reason} Replace with ${f.replacement}.` },
+          locations: [
+            {
+              physicalLocation: {
+                artifactLocation: { uri: f.file },
+                region: { startLine: f.line }
+              }
+            }
+          ]
+        }))
+      }
+    ]
+  };
+}
+
+function doctor(args) {
+  const flags = new Set(args.filter((a) => a.startsWith('--')));
+  const positional = args.filter((a) => !a.startsWith('--'));
+  const targetDir = positional[0] || '.';
+
+  const isJson = flags.has('--json');
+  const isSarif = flags.has('--sarif');
+  const isCi = flags.has('--ci');
+
+  const scanResult = scanDirectory(targetDir);
+
+  if (isSarif) {
+    console.log(JSON.stringify(toSarif(scanResult), null, 2));
+    if (isCi && scanResult.findingsCount > 0) process.exit(1);
+    return;
+  }
+
+  if (isJson) {
+    console.log(JSON.stringify(scanResult, null, 2));
+    if (isCi && scanResult.findingsCount > 0) process.exit(1);
+    return;
+  }
+
+  console.log(`\n\x1b[32muse-web-kit doctor\x1b[0m — scanning ${scanResult.root}\n`);
+  console.log(`Scanned ${scanResult.filesScanned} source files.\n`);
+
+  if (scanResult.findingsCount === 0) {
     console.log('\x1b[32m✓ Zero anti-patterns detected!\x1b[0m Your app is O(1) clean.\n');
     return;
   }
 
-  console.log(`\x1b[33mFound ${findings.length} optimization opportunit${findings.length === 1 ? 'y' : 'ies'}:\x1b[0m\n`);
-  for (const f of findings) {
+  console.log(`\x1b[33mFound ${scanResult.findingsCount} optimization opportunit${scanResult.findingsCount === 1 ? 'y' : 'ies'}:\x1b[0m\n`);
+  for (const f of scanResult.findings) {
     console.log(`  \x1b[36m${f.file}:${f.line}\x1b[0m  [\x1b[33m${f.rule}\x1b[0m]`);
     console.log(`    → Replace with \x1b[32m${f.replacement}\x1b[0m — ${f.reason}\n`);
   }
   console.log('Install: \x1b[1mnpm install use-web-kit\x1b[0m\n');
+
+  if (isCi) {
+    process.exit(1);
+  }
 }
 
-function listHooks() {
-  const catalog = {
-    'DOM Engine': [
-      'useElementDimensions', 'useSmartIntersection', 'useIntersection',
-      'useIntentObserver', 'useScrollProgress', 'useInfiniteScroll',
-      'useMediaControls', 'useViewTransition', 'useKeyboardShortcut'
-    ],
-    'Concurrency Engine': [
-      'useChunkedTask', 'useWorkerPool', 'useSharedWorkerPool',
-      'useIdleQueue', 'useAdaptivePolling', 'useAIStream',
-      'useDebounce', 'useDebouncedCallback', 'useThrottle', 'useThrottledCallback'
-    ],
-    'State & Storage': [
-      'useHeavyStorage', 'useDebouncedStorage', 'useStorage',
-      'useBroadcastState', 'useOptimisticQueue'
-    ],
-    'Network & BOM': [
-      'useNetworkStatus', 'usePageLifecycle', 'usePermission',
-      'useAdaptivePerformance', 'useClipboard', 'useLockBodyScroll', 'useWindowSize'
-    ],
-    'Pipelines': [
-      'useEventPipeline', 'useActionPipeline'
-    ]
-  };
+const HOOK_CATALOG = {
+  'DOM Engine': [
+    'useElementDimensions', 'useSmartIntersection', 'useIntersection',
+    'useIntentObserver', 'useScrollProgress', 'useInfiniteScroll',
+    'useMediaControls', 'useViewTransition', 'useKeyboardShortcut'
+  ],
+  'Concurrency Engine': [
+    'useChunkedTask', 'useWorkerPool', 'useSharedWorkerPool',
+    'useIdleQueue', 'useAdaptivePolling', 'useAIStream',
+    'useDebounce', 'useDebouncedCallback', 'useThrottle', 'useThrottledCallback'
+  ],
+  'State & Storage': [
+    'useHeavyStorage', 'useDebouncedStorage', 'useStorage',
+    'useBroadcastState', 'useTabLeader', 'useOptimisticQueue'
+  ],
+  'Network & BOM': [
+    'useNetworkStatus', 'usePageLifecycle', 'usePermission',
+    'useAdaptivePerformance', 'useClipboard', 'useLockBodyScroll', 'useWindowSize'
+  ],
+  'Pipelines': [
+    'useEventPipeline', 'useActionPipeline'
+  ],
+  'AI & WebMCP': [
+    'useWebMCP', 'useBrowserAI'
+  ],
+  'Experimental': [
+    'useSpeculationRules', 'useLongAnimationFrames'
+  ]
+};
 
+function listHooks() {
   console.log('\n\x1b[32muse-web-kit\x1b[0m — Zero-Cost React 19 Hooks\n');
-  for (const [domain, hooks] of Object.entries(catalog)) {
+  for (const [domain, hooks] of Object.entries(HOOK_CATALOG)) {
     console.log(`\x1b[1m${domain}\x1b[0m`);
     console.log(`  ${hooks.join(', ')}\n`);
   }
@@ -541,19 +651,25 @@ function printHelp() {
 \x1b[32muse-web-kit\x1b[0m CLI
 
 Usage:
-  npx use-web-kit [command]
+  npx use-web-kit [command] [options]
 
 Commands:
-  doctor [dir]   Scan a React/Next.js codebase for O(N) observers, unbatched listeners, and SSR storage bugs
+  doctor [dir]   Scan a React/Next.js codebase for O(N) observers, unbatched listeners,
+                 unpaused intervals, SSR storage bugs, and useEffect + ref.current patterns
+                 Flags: --ci (exit 1 on findings), --json, --sarif
+  mcp            Start the built-in stdio MCP server for AI coding agents
   list           List all exported hooks by domain
   init           Scaffold the ./skills/ AI & architecture kit (default)
   --help, -h     Show this help message
 `);
 }
 
-const [, , cmd, arg] = process.argv;
+const [, , cmd, ...restArgs] = process.argv;
 if (cmd === 'doctor') {
-  doctor(arg);
+  doctor(restArgs);
+} else if (cmd === 'mcp') {
+  const { createMcpServer } = require('./mcp');
+  createMcpServer({ catalog: HOOK_CATALOG, scanDirectory }).startStdio();
 } else if (cmd === 'list') {
   listHooks();
 } else if (cmd === '--help' || cmd === '-h') {

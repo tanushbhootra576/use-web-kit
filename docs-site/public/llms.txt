@@ -1,0 +1,69 @@
+# use-web-kit
+
+> Zero-cost React 19 performance toolkit: global observer singletons, RAF-batched updates, hydration-safe storage, Web Workers, WebMCP, and Browser AI hooks without external dependencies.
+
+## Installation
+
+```bash
+npm install use-web-kit
+```
+
+## Subpath Exports
+
+- `use-web-kit` — Core bundle (BOM, DOM, Concurrency, State, Pipelines)
+- `use-web-kit/bom` — Network, Page Lifecycle, Permissions, Adaptive Performance, Clipboard, Body Scroll Lock, Window Size
+- `use-web-kit/dom` — Smart Intersection, Element Dimensions, Intent Observer, Scroll Progress, Infinite Scroll, Media Controls, View Transitions, Keyboard Shortcuts
+- `use-web-kit/concurrency` — Worker Pool, Shared Worker Pool, Chunked Tasks, Idle Queue, Adaptive Polling, AI Stream, Debounce, Throttle
+- `use-web-kit/state` — Debounced Storage, Storage, Broadcast State, Heavy Storage (OPFS + Web Locks), Tab Leader, Optimistic Queue
+- `use-web-kit/pipelines` — Event Pipeline, Action Pipeline
+- `use-web-kit/ai` — WebMCP (`useWebMCP`), Built-in Prompt API (`useBrowserAI`)
+- `use-web-kit/experimental` — `useWebMCP`, `useBrowserAI`, `useTabLeader`, `useSpeculationRules`, `useLongAnimationFrames`
+
+## CLI & AI Tooling
+
+- `npx use-web-kit doctor [dir] [--ci] [--json] [--sarif]` — Static analyzer for O(N) observers, unbatched listeners, SSR storage bugs, and Effect-ref anti-patterns
+- `npx use-web-kit mcp` — Built-in stdio MCP server exposing hook catalog, docs, and doctor diagnostics
+- `npx use-web-kit list` — List all hooks by domain
+
+## Hooks Catalog
+
+- [useAdaptivePerformance](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useAdaptivePerformance) (`use-web-kit/bom`): useAdaptivePerformance hook from use-web-kit/bom.
+- [useClipboard](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useClipboard) (`use-web-kit/bom`): useClipboard hook from use-web-kit/bom.
+- [useLockBodyScroll](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useLockBodyScroll) (`use-web-kit/bom`): useLockBodyScroll hook from use-web-kit/bom.
+- [useNetworkStatus](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useNetworkStatus) (`use-web-kit/bom`): Tracks browser online/offline state and Network Information API telemetry. Uses `useSyncExternalStore` to guarantee hydration safety: the server snapshot returns `{ online: true }`, matching the first client render. Actual network state is read post-mount via the subscribe cal...
+- [usePageLifecycle](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/usePageLifecycle) (`use-web-kit/bom`): Tracks page visibility, focus, and frozen states. Uses `useSyncExternalStore` with a module-level singleton to guarantee hydration safety and eliminate per-component listener overhead. One set of listeners serves all subscribers.
+- [usePermission](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/usePermission) (`use-web-kit/bom`): Monitors browser permission states using the Permissions API. FIX: The change listener is now registered on the PermissionStatus object returned by permissions.query(), not on the Permissions object itself. The Permissions API specification fires "change" events on PermissionS...
+- [useWindowSize](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useWindowSize) (`use-web-kit/bom`): Tracks window dimensions safely (SSR compatible). Uses a module-level singleton and requestAnimationFrame for performance.
+- [useElementDimensions](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useElementDimensions) (`use-web-kit/dom`): useElementDimensions hook from use-web-kit/dom.
+- [useInfiniteScroll](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useInfiniteScroll) (`use-web-kit/dom`): useInfiniteScroll hook from use-web-kit/dom.
+- [useIntentObserver](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useIntentObserver) (`use-web-kit/dom`): Tracks mouse trajectory and velocity to predict when a user is about to hover or click on a target element, firing an intent callback ~150ms early. Uses a singleton IntersectionObserver to cache bounding rects, avoiding O(N) DOM reads.
+- [useIntersection](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useIntersection) (`use-web-kit/dom`): Legacy intersection observer hook with per-instance configuration support. Maintains a pooled observer keyed by (root, rootMargin, threshold). Multiple components with the same options share one observer. The observer is disconnected when the last element unregisters. FIX: Col...
+- [useKeyboardShortcut](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useKeyboardShortcut) (`use-web-kit/dom`): useKeyboardShortcut hook from use-web-kit/dom.
+- [useMediaControls](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useMediaControls) (`use-web-kit/dom`): Unidirectional state management for HTML5 audio and video elements. Attaches via a ref callback with automatic event listener cleanup. The ref callback returns a cleanup function (React 19 pattern) and a fallback useEffect handles unmount for non-ref-callback usage.
+- [useScrollProgress](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useScrollProgress) (`use-web-kit/dom`): useScrollProgress hook from use-web-kit/dom.
+- [useSmartIntersection](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useSmartIntersection) (`use-web-kit/dom`): `useSmartIntersection` — Zero-overhead intersection detection for React 19. Observes DOM elements using a **global singleton** `IntersectionObserver` shared across all instances in the application. All intersection events are batched via `requestAnimationFrame` to prevent scro...
+- [useViewTransition](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useViewTransition) (`use-web-kit/dom`): Wraps the native View Transitions API with an SSR-safe React wrapper. Falls back gracefully if the API is not supported.
+- [useAIStream](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useAIStream) (`use-web-kit/concurrency`): useAIStream hook from use-web-kit/concurrency.
+- [useAdaptivePolling](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useAdaptivePolling) (`use-web-kit/concurrency`): Interval-based polling that adapts to page visibility. Pauses or slows down when the browser tab is hidden. Fires immediately on becoming visible if the interval has elapsed while backgrounded. FIX: Callback ref is now updated in the render body (direct assignment) instead of...
+- [useChunkedTask](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useChunkedTask) (`use-web-kit/concurrency`): useChunkedTask hook from use-web-kit/concurrency.
+- [useDebounce](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useDebounce) (`use-web-kit/concurrency`): useDebounce hook from use-web-kit/concurrency.
+- [useIdleQueue](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useIdleQueue) (`use-web-kit/concurrency`): useIdleQueue hook from use-web-kit/concurrency.
+- [useSharedWorkerPool](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useSharedWorkerPool) (`use-web-kit/concurrency`): useSharedWorkerPool hook from use-web-kit/concurrency.
+- [useThrottle](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useThrottle) (`use-web-kit/concurrency`): useThrottle hook from use-web-kit/concurrency.
+- [useWorkerPool](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useWorkerPool) (`use-web-kit/concurrency`): `useWorkerPool` — Offload heavy computation to a managed Web Worker pool. Serializes a pure function via `fn.toString()`, embeds it in a Blob-URL worker script, and manages a pool of N workers that execute tasks concurrently. Tasks that exceed the configured pool size are queu...
+- [useBroadcastState](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useBroadcastState) (`use-web-kit/state`): Cross-tab state synchronization via BroadcastChannel. Uses a ref-counted module-level singleton per channelName. Multiple hook instances using the same channelName share one BroadcastChannel. The channel is destroyed when the last subscriber unmounts. State updates from other...
+- [useDebouncedStorage](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useDebouncedStorage) (`use-web-kit/state`): `useDebouncedStorage` — Hydration-safe, performance-optimized persistent storage for React 19. Wraps `localStorage` (or `sessionStorage`) using `useSyncExternalStore` — the React-endorsed pattern for subscribing to external mutable stores. This eliminates hydration mismatches,...
+- [useHeavyStorage](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useHeavyStorage) (`use-web-kit/state`): A hook for interacting with the Origin Private File System (OPFS). Perfect for storing GBs of data (images, videos, SQLite databases) asynchronously without blocking the main thread (unlike localStorage or IndexedDB in some browsers).
+- [useOptimisticQueue](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useOptimisticQueue) (`use-web-kit/state`): Manages a queue of concurrent optimistic mutations with automatic per-item rollback on server error without clobbering other in-flight mutations.
+- [useStorage](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useStorage) (`use-web-kit/state`): useStorage hook from use-web-kit/state.
+- [useTabLeader](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useTabLeader) (`use-web-kit/state`): Coordinates cross-tab leader election using the Web Locks API (`navigator.locks`). Guarantees at most one tab holds leadership for `lockName` at any time, and automatically transfers leadership when the leader tab closes or unmounts.
+- [useEventPipeline](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useEventPipeline) (`use-web-kit/pipelines`): `useEventPipeline` — Composable event processing for React 19. Transforms raw DOM/synthetic events through an ordered sequence of pure stage functions before committing a React state update. Supports debounce, throttle, dedupe, validation, and arbitrary async transforms — all...
+- [useBrowserAI](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useBrowserAI) (`use-web-kit/ai`): React 19 hook for the browser's built-in Prompt API (`window.LanguageModel`). Supports availability checks, on-device model download progress, lazy session management, streaming responses, and AbortController cancellation.
+- [useWebMCP](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useWebMCP) (`use-web-kit/ai`): Declaratively registers one or more WebMCP tools on `document.modelContext` (or `navigator.modelContext`) for browser-native AI agent interaction. Automatically unregisters on unmount and keeps `execute` callbacks fresh without re-registering on every render.
+- [useLongAnimationFrames](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useLongAnimationFrames) (`use-web-kit/experimental`): Observes `long-animation-frame` (LoAF) entries via `PerformanceObserver` to surface main-thread jank, blocking duration, and offending script attributions in real time.
+- [useSpeculationRules](https://tanushbhootra576.github.io/use-web-kit/docs/hooks/useSpeculationRules) (`use-web-kit/experimental`): Declaratively injects a `<script type="speculationrules">` tag into `document.head` for zero-latency prerendering and prefetching, and removes it on unmount or when rules change.
+
+## Full Reference
+
+- [llms-full.txt](/llms-full.txt) — Complete API signatures, source code, and registry index
+- [registry.json](/registry.json) — Shadcn-compatible hook registry

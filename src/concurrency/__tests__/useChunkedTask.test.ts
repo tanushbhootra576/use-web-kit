@@ -36,18 +36,17 @@ describe("useChunkedTask", () => {
 
     const items = [1, 2, 3, 4, 5];
 
-    let runPromise: Promise<any>;
-    act(() => {
-      runPromise = result.current.run(items, async (item) => {
+    let expectation: Promise<void>;
+    await act(async () => {
+      const runPromise = result.current.run(items, async (item) => {
         return item * 2;
       });
-    });
-
-    act(() => {
+      expectation = expect(runPromise).rejects.toThrow("Task cancelled");
       result.current.cancel();
+      await expectation;
     });
 
-    await expect(runPromise!).rejects.toThrow("Task cancelled");
+    await expectation!;
     expect(result.current.state.isRunning).toBe(false);
   });
 });

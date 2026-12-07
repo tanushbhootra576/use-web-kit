@@ -114,13 +114,14 @@ describe("useMediaControls", () => {
     expect(result.current.ref).toBeInstanceOf(Function);
   });
 
-  it("updates state when media element is attached", () => {
+  it("updates state when media element is attached", async () => {
     const { result } = renderHook(() => useMediaControls());
 
-    act(() => {
+    await act(async () => {
       result.current.ref(mockMedia as any);
       // Trigger events to update state
       mockMedia.dispatchEvent(new Event("loadedmetadata"));
+      await Promise.resolve();
     });
 
     expect(result.current.state.paused).toBe(true);
@@ -138,13 +139,14 @@ describe("useMediaControls", () => {
 
     await act(async () => {
       await result.current.controls.play();
+      await Promise.resolve();
     });
 
     expect(playSpy).toHaveBeenCalled();
     expect(mockMedia.paused).toBe(false);
   });
 
-  it("pauses media", () => {
+  it("pauses media", async () => {
     const { result } = renderHook(() => useMediaControls());
 
     act(() => {
@@ -153,95 +155,109 @@ describe("useMediaControls", () => {
 
     const pauseSpy = jest.spyOn(mockMedia, "pause");
 
-    act(() => {
+    await act(async () => {
       result.current.controls.pause();
+      await Promise.resolve();
     });
 
     expect(pauseSpy).toHaveBeenCalled();
     expect(mockMedia.paused).toBe(true);
   });
 
-  it("seeks to time", () => {
+  it("seeks to time", async () => {
     const { result } = renderHook(() => useMediaControls());
 
     act(() => {
       result.current.ref(mockMedia as any);
     });
 
-    mockMedia._setDuration(100);
+    await act(async () => {
+      mockMedia._setDuration(100);
+      await Promise.resolve();
+    });
 
-    act(() => {
+    await act(async () => {
       result.current.controls.seek(50);
+      await Promise.resolve();
     });
 
     expect(mockMedia.currentTime).toBe(50);
   });
 
-  it("clamps seek time to duration", () => {
+  it("clamps seek time to duration", async () => {
     const { result } = renderHook(() => useMediaControls());
 
     act(() => {
       result.current.ref(mockMedia as any);
     });
 
-    mockMedia._setDuration(100);
+    await act(async () => {
+      mockMedia._setDuration(100);
+      await Promise.resolve();
+    });
 
-    act(() => {
+    await act(async () => {
       result.current.controls.seek(150); // Should be clamped to 100
+      await Promise.resolve();
     });
 
     expect(mockMedia.currentTime).toBe(100);
   });
 
-  it("sets volume", () => {
+  it("sets volume", async () => {
     const { result } = renderHook(() => useMediaControls());
 
     act(() => {
       result.current.ref(mockMedia as any);
     });
 
-    act(() => {
+    await act(async () => {
       result.current.controls.setVolume(0.5);
+      await Promise.resolve();
     });
 
     expect(mockMedia.volume).toBe(0.5);
   });
 
-  it("clamps volume between 0 and 1", () => {
+  it("clamps volume between 0 and 1", async () => {
     const { result } = renderHook(() => useMediaControls());
 
     act(() => {
       result.current.ref(mockMedia as any);
     });
 
-    act(() => {
+    await act(async () => {
       result.current.controls.setVolume(2); // Should be clamped to 1
+      await Promise.resolve();
     });
 
     expect(mockMedia.volume).toBe(1);
 
-    act(() => {
+    await act(async () => {
       result.current.controls.setVolume(-0.5); // Should be clamped to 0
+      await Promise.resolve();
     });
 
     expect(mockMedia.volume).toBe(0);
   });
 
-  it("mutes and unmutes", () => {
+  it("mutes and unmutes", async () => {
     const { result } = renderHook(() => useMediaControls());
 
     act(() => {
       result.current.ref(mockMedia as any);
     });
 
-    act(() => {
+    await act(async () => {
       result.current.controls.mute();
+      await Promise.resolve();
     });
 
     expect(mockMedia.muted).toBe(true);
 
-    act(() => {
+    await act(async () => {
       result.current.controls.unmute();
+      await Promise.resolve();
     });
 
     expect(mockMedia.muted).toBe(false);
@@ -262,6 +278,7 @@ describe("useMediaControls", () => {
 
     await act(async () => {
       await result.current.controls.togglePlay();
+      await Promise.resolve();
     });
 
     expect(playSpy).toHaveBeenCalled();
@@ -269,14 +286,15 @@ describe("useMediaControls", () => {
     // Now playing
     mockMedia.paused = false;
 
-    act(() => {
-      result.current.controls.togglePlay();
+    await act(async () => {
+      await result.current.controls.togglePlay();
+      await Promise.resolve();
     });
 
     expect(pauseSpy).toHaveBeenCalled();
   });
 
-  it("toggles mute state", () => {
+  it("toggles mute state", async () => {
     const { result } = renderHook(() => useMediaControls());
 
     act(() => {
@@ -286,14 +304,16 @@ describe("useMediaControls", () => {
     // Start unmuted
     expect(mockMedia.muted).toBe(false);
 
-    act(() => {
+    await act(async () => {
       result.current.controls.toggleMute();
+      await Promise.resolve();
     });
 
     expect(mockMedia.muted).toBe(true);
 
-    act(() => {
+    await act(async () => {
       result.current.controls.toggleMute();
+      await Promise.resolve();
     });
 
     expect(mockMedia.muted).toBe(false);

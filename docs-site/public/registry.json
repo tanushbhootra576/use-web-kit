@@ -1,0 +1,526 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "use-web-kit",
+  "homepage": "https://tanushbhootra576.github.io/use-web-kit",
+  "items": [
+    {
+      "name": "use-adaptive-performance",
+      "type": "registry:hook",
+      "title": "useAdaptivePerformance",
+      "description": "useAdaptivePerformance hook from use-web-kit/bom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useAdaptivePerformance.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-clipboard",
+      "type": "registry:hook",
+      "title": "useClipboard",
+      "description": "useClipboard hook from use-web-kit/bom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useClipboard.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-lock-body-scroll",
+      "type": "registry:hook",
+      "title": "useLockBodyScroll",
+      "description": "useLockBodyScroll hook from use-web-kit/bom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useLockBodyScroll.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-network-status",
+      "type": "registry:hook",
+      "title": "useNetworkStatus",
+      "description": "Tracks browser online/offline state and Network Information API telemetry. Uses `useSyncExternalStore` to guarantee hydration safety: the server snapshot returns `{ online: true }`, matching the first client render. Actual network state is read post-mount via the subscribe cal...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useNetworkStatus.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-page-lifecycle",
+      "type": "registry:hook",
+      "title": "usePageLifecycle",
+      "description": "Tracks page visibility, focus, and frozen states. Uses `useSyncExternalStore` with a module-level singleton to guarantee hydration safety and eliminate per-component listener overhead. One set of listeners serves all subscribers.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/usePageLifecycle.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-permission",
+      "type": "registry:hook",
+      "title": "usePermission",
+      "description": "Monitors browser permission states using the Permissions API. FIX: The change listener is now registered on the PermissionStatus object returned by permissions.query(), not on the Permissions object itself. The Permissions API specification fires \"change\" events on PermissionS...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/usePermission.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-window-size",
+      "type": "registry:hook",
+      "title": "useWindowSize",
+      "description": "Tracks window dimensions safely (SSR compatible). Uses a module-level singleton and requestAnimationFrame for performance.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useWindowSize.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-element-dimensions",
+      "type": "registry:hook",
+      "title": "useElementDimensions",
+      "description": "useElementDimensions hook from use-web-kit/dom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useElementDimensions.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-infinite-scroll",
+      "type": "registry:hook",
+      "title": "useInfiniteScroll",
+      "description": "useInfiniteScroll hook from use-web-kit/dom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useInfiniteScroll.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-intent-observer",
+      "type": "registry:hook",
+      "title": "useIntentObserver",
+      "description": "Tracks mouse trajectory and velocity to predict when a user is about to hover or click on a target element, firing an intent callback ~150ms early. Uses a singleton IntersectionObserver to cache bounding rects, avoiding O(N) DOM reads.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useIntentObserver.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-intersection",
+      "type": "registry:hook",
+      "title": "useIntersection",
+      "description": "Legacy intersection observer hook with per-instance configuration support. Maintains a pooled observer keyed by (root, rootMargin, threshold). Multiple components with the same options share one observer. The observer is disconnected when the last element unregisters. FIX: Col...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useIntersection.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-keyboard-shortcut",
+      "type": "registry:hook",
+      "title": "useKeyboardShortcut",
+      "description": "useKeyboardShortcut hook from use-web-kit/dom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useKeyboardShortcut.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-media-controls",
+      "type": "registry:hook",
+      "title": "useMediaControls",
+      "description": "Unidirectional state management for HTML5 audio and video elements. Attaches via a ref callback with automatic event listener cleanup. The ref callback returns a cleanup function (React 19 pattern) and a fallback useEffect handles unmount for non-ref-callback usage.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useMediaControls.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-scroll-progress",
+      "type": "registry:hook",
+      "title": "useScrollProgress",
+      "description": "useScrollProgress hook from use-web-kit/dom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useScrollProgress.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-smart-intersection",
+      "type": "registry:hook",
+      "title": "useSmartIntersection",
+      "description": "`useSmartIntersection` — Zero-overhead intersection detection for React 19. Observes DOM elements using a **global singleton** `IntersectionObserver` shared across all instances in the application. All intersection events are batched via `requestAnimationFrame` to prevent scro...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useSmartIntersection.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-view-transition",
+      "type": "registry:hook",
+      "title": "useViewTransition",
+      "description": "Wraps the native View Transitions API with an SSR-safe React wrapper. Falls back gracefully if the API is not supported.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useViewTransition.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-aistream",
+      "type": "registry:hook",
+      "title": "useAIStream",
+      "description": "useAIStream hook from use-web-kit/concurrency.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useAIStream.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-adaptive-polling",
+      "type": "registry:hook",
+      "title": "useAdaptivePolling",
+      "description": "Interval-based polling that adapts to page visibility. Pauses or slows down when the browser tab is hidden. Fires immediately on becoming visible if the interval has elapsed while backgrounded. FIX: Callback ref is now updated in the render body (direct assignment) instead of...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useAdaptivePolling.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-chunked-task",
+      "type": "registry:hook",
+      "title": "useChunkedTask",
+      "description": "useChunkedTask hook from use-web-kit/concurrency.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useChunkedTask.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-debounce",
+      "type": "registry:hook",
+      "title": "useDebounce",
+      "description": "useDebounce hook from use-web-kit/concurrency.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useDebounce.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-idle-queue",
+      "type": "registry:hook",
+      "title": "useIdleQueue",
+      "description": "useIdleQueue hook from use-web-kit/concurrency.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useIdleQueue.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-shared-worker-pool",
+      "type": "registry:hook",
+      "title": "useSharedWorkerPool",
+      "description": "useSharedWorkerPool hook from use-web-kit/concurrency.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useSharedWorkerPool.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-throttle",
+      "type": "registry:hook",
+      "title": "useThrottle",
+      "description": "useThrottle hook from use-web-kit/concurrency.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useThrottle.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-worker-pool",
+      "type": "registry:hook",
+      "title": "useWorkerPool",
+      "description": "`useWorkerPool` — Offload heavy computation to a managed Web Worker pool. Serializes a pure function via `fn.toString()`, embeds it in a Blob-URL worker script, and manages a pool of N workers that execute tasks concurrently. Tasks that exceed the configured pool size are queu...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useWorkerPool.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-broadcast-state",
+      "type": "registry:hook",
+      "title": "useBroadcastState",
+      "description": "Cross-tab state synchronization via BroadcastChannel. Uses a ref-counted module-level singleton per channelName. Multiple hook instances using the same channelName share one BroadcastChannel. The channel is destroyed when the last subscriber unmounts. State updates from other...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useBroadcastState.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-debounced-storage",
+      "type": "registry:hook",
+      "title": "useDebouncedStorage",
+      "description": "`useDebouncedStorage` — Hydration-safe, performance-optimized persistent storage for React 19. Wraps `localStorage` (or `sessionStorage`) using `useSyncExternalStore` — the React-endorsed pattern for subscribing to external mutable stores. This eliminates hydration mismatches,...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useDebouncedStorage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-heavy-storage",
+      "type": "registry:hook",
+      "title": "useHeavyStorage",
+      "description": "A hook for interacting with the Origin Private File System (OPFS). Perfect for storing GBs of data (images, videos, SQLite databases) asynchronously without blocking the main thread (unlike localStorage or IndexedDB in some browsers).",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useHeavyStorage.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-optimistic-queue",
+      "type": "registry:hook",
+      "title": "useOptimisticQueue",
+      "description": "Manages a queue of concurrent optimistic mutations with automatic per-item rollback on server error without clobbering other in-flight mutations.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useOptimisticQueue.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-storage",
+      "type": "registry:hook",
+      "title": "useStorage",
+      "description": "useStorage hook from use-web-kit/state.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useStorage.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-tab-leader",
+      "type": "registry:hook",
+      "title": "useTabLeader",
+      "description": "Coordinates cross-tab leader election using the Web Locks API (`navigator.locks`). Guarantees at most one tab holds leadership for `lockName` at any time, and automatically transfers leadership when the leader tab closes or unmounts.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useTabLeader.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-event-pipeline",
+      "type": "registry:hook",
+      "title": "useEventPipeline",
+      "description": "`useEventPipeline` — Composable event processing for React 19. Transforms raw DOM/synthetic events through an ordered sequence of pure stage functions before committing a React state update. Supports debounce, throttle, dedupe, validation, and arbitrary async transforms — all...",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useEventPipeline.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "core/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "use-browser-ai",
+      "type": "registry:hook",
+      "title": "useBrowserAI",
+      "description": "React 19 hook for the browser's built-in Prompt API (`window.LanguageModel`). Supports availability checks, on-device model download progress, lazy session management, streaming responses, and AbortController cancellation.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useBrowserAI.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-web-mcp",
+      "type": "registry:hook",
+      "title": "useWebMCP",
+      "description": "Declaratively registers one or more WebMCP tools on `document.modelContext` (or `navigator.modelContext`) for browser-native AI agent interaction. Automatically unregisters on unmount and keeps `execute` callbacks fresh without re-registering on every render.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useWebMCP.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-long-animation-frames",
+      "type": "registry:hook",
+      "title": "useLongAnimationFrames",
+      "description": "Observes `long-animation-frame` (LoAF) entries via `PerformanceObserver` to surface main-thread jank, blocking duration, and offending script attributions in real time.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useLongAnimationFrames.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "use-speculation-rules",
+      "type": "registry:hook",
+      "title": "useSpeculationRules",
+      "description": "Declaratively injects a `<script type=\"speculationrules\">` tag into `document.head` for zero-latency prerendering and prefetching, and removes it on unmount or when rules change.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "hooks/useSpeculationRules.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}

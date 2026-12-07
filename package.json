@@ -1,6 +1,6 @@
 {
   "name": "use-web-kit",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "A zero-cost performance toolkit for React 19. Global singletons, RAF-batched updates, and perfect hydration without external dependencies.",
   "sideEffects": false,
   "main": "dist/index.cjs",
@@ -65,6 +65,26 @@
       "require": {
         "types": "./dist/pipelines.d.ts",
         "default": "./dist/pipelines.cjs"
+      }
+    },
+    "./ai": {
+      "import": {
+        "types": "./dist/ai.d.mts",
+        "default": "./dist/ai.mjs"
+      },
+      "require": {
+        "types": "./dist/ai.d.ts",
+        "default": "./dist/ai.cjs"
+      }
+    },
+    "./experimental": {
+      "import": {
+        "types": "./dist/experimental.d.mts",
+        "default": "./dist/experimental.mjs"
+      },
+      "require": {
+        "types": "./dist/experimental.d.ts",
+        "default": "./dist/experimental.cjs"
       }
     }
   },

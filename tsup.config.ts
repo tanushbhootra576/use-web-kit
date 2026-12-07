@@ -8,6 +8,8 @@ export default defineConfig({
         concurrency: 'src/concurrency/index.ts',
         state: 'src/state/index.ts',
         pipelines: 'src/pipelines/index.ts',
+        ai: 'src/ai/index.ts',
+        experimental: 'src/experimental/index.ts',
     },
     format: ['esm', 'cjs'],
     dts: true,

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-lock-body-scroll",
+  "type": "registry:hook",
+  "title": "useLockBodyScroll",
+  "description": "useLockBodyScroll hook from use-web-kit/bom.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "hooks/useLockBodyScroll.ts",
+      "type": "registry:hook",
+      "content": "import { useCallback, useEffect, useMemo, useRef } from \"react\";\r\n\r\nlet lockCount = 0;\r\nlet originalOverflow: string | null = null;\r\nlet originalPaddingRight: string | null = null;\r\n\r\nfunction lock(): void {\r\n  if (typeof window === \"undefined\") return;\r\n  if (lockCount === 0) {\r\n    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;\r\n    originalOverflow = document.body.style.overflow;\r\n    originalPaddingRight = document.body.style.paddingRight;\r\n\r\n    if (scrollbarWidth > 0) {\r\n      const computedPadding = parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;\r\n      document.body.style.paddingRight = `${computedPadding + scrollbarWidth}px`;\r\n    }\r\n    document.body.style.overflow = \"hidden\";\r\n  }\r\n  lockCount++;\r\n}\r\n\r\nfunction unlock(): void {\r\n  if (typeof window === \"undefined\") return;\r\n  if (lockCount > 0) {\r\n    lockCount--;\r\n    if (lockCount === 0) {\r\n      document.body.style.overflow = originalOverflow ?? \"\";\r\n      document.body.style.paddingRight = originalPaddingRight ?? \"\";\r\n      originalOverflow = null;\r\n      originalPaddingRight = null;\r\n    }\r\n  }\r\n}\r\n\r\nexport function useLockBodyScrollImperative(): { lock: () => void; unlock: () => void } {\r\n  const localLocksRef = useRef(0);\r\n\r\n  const safeLock = useCallback(() => {\r\n    localLocksRef.current++;\r\n    lock();\r\n  }, []);\r\n\r\n  const safeUnlock = useCallback(() => {\r\n    if (localLocksRef.current > 0) {\r\n      localLocksRef.current--;\r\n      unlock();\r\n    }\r\n  }, []);\r\n\r\n  useEffect(() => {\r\n    return () => {\r\n      while (localLocksRef.current > 0) {\r\n        localLocksRef.current--;\r\n        unlock();\r\n      }\r\n    };\r\n  }, []);\r\n\r\n  return useMemo(() => ({ lock: safeLock, unlock: safeUnlock }), [safeLock, safeUnlock]);\r\n}\r\n\r\nexport function useLockBodyScroll(): (node: Element | null) => (() => void) | void {\r\n  return useCallback((node: Element | null) => {\r\n    if (!node) return;\r\n    lock();\r\n    return () => {\r\n      unlock();\r\n    };\r\n  }, []);\r\n}\r\n"
+    }
+  ]
+}

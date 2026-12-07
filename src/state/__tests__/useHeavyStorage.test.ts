@@ -53,4 +53,32 @@ describe("useHeavyStorage", () => {
     });
     expect(file).toBeInstanceOf(File);
   });
+
+  it("should coordinate OPFS reads and writes with navigator.locks when available", async () => {
+    const lockRequest = jest.fn(
+      async (_name: string, _opts: { mode: string }, cb: () => Promise<unknown>) => cb(),
+    );
+    Object.defineProperty(global.navigator, "locks", {
+      value: { request: lockRequest },
+      configurable: true,
+    });
+
+    const { result } = renderHook(() => useHeavyStorage());
+    await act(async () => {
+      await result.current.save("video.mp4", "bytes");
+      await result.current.load("video.mp4");
+      await result.current.remove("video.mp4");
+    });
+
+    expect(lockRequest).toHaveBeenCalledWith(
+      "use-web-kit:opfs:video.mp4",
+      { mode: "exclusive" },
+      expect.any(Function),
+    );
+    expect(lockRequest).toHaveBeenCalledWith(
+      "use-web-kit:opfs:video.mp4",
+      { mode: "shared" },
+      expect.any(Function),
+    );
+  });
 });

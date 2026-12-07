@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-throttle",
+  "type": "registry:hook",
+  "title": "useThrottle",
+  "description": "useThrottle hook from use-web-kit/concurrency.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "hooks/useThrottle.ts",
+      "type": "registry:hook",
+      "content": "import { useState, useEffect, useRef, useCallback, DependencyList } from \"react\";\r\n\r\nexport function useThrottle<T>(value: T, interval: number): T {\r\n  const [throttledValue, setThrottledValue] = useState<T>(value);\r\n  const lastUpdatedRef = useRef<number>(Date.now());\r\n  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);\r\n\r\n  useEffect(() => {\r\n    const now = Date.now();\r\n    const timeSinceLastUpdate = now - lastUpdatedRef.current;\r\n\r\n    if (timeSinceLastUpdate >= interval) {\r\n      setThrottledValue(value);\r\n      lastUpdatedRef.current = now;\r\n    } else {\r\n      if (timeoutRef.current) {\r\n        clearTimeout(timeoutRef.current);\r\n      }\r\n      timeoutRef.current = setTimeout(() => {\r\n        setThrottledValue(value);\r\n        lastUpdatedRef.current = Date.now();\r\n      }, interval - timeSinceLastUpdate);\r\n    }\r\n\r\n    return () => {\r\n      if (timeoutRef.current) {\r\n        clearTimeout(timeoutRef.current);\r\n      }\r\n    };\r\n  }, [value, interval]);\r\n\r\n  return throttledValue;\r\n}\r\n\r\nexport function useThrottledCallback<T extends (...args: any[]) => any>(\r\n  fn: T,\r\n  interval: number,\r\n  deps: DependencyList = []\r\n): (...args: Parameters<T>) => void {\r\n  const callbackRef = useRef(fn);\r\n  const lastRanRef = useRef<number>(0);\r\n  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);\r\n\r\n  useEffect(() => {\r\n    callbackRef.current = fn;\r\n  }, [fn]);\r\n\r\n  useEffect(() => {\r\n    return () => {\r\n      if (timeoutRef.current) {\r\n        clearTimeout(timeoutRef.current);\r\n      }\r\n    };\r\n  }, []);\r\n\r\n  return useCallback((...args: Parameters<T>) => {\r\n    const now = Date.now();\r\n    const timeSinceLastRun = now - lastRanRef.current;\r\n\r\n    if (timeSinceLastRun >= interval) {\r\n      if (timeoutRef.current) {\r\n        clearTimeout(timeoutRef.current);\r\n      }\r\n      callbackRef.current(...args);\r\n      lastRanRef.current = now;\r\n    } else {\r\n      if (timeoutRef.current) {\r\n        clearTimeout(timeoutRef.current);\r\n      }\r\n      timeoutRef.current = setTimeout(() => {\r\n        callbackRef.current(...args);\r\n        lastRanRef.current = Date.now();\r\n      }, interval - timeSinceLastRun);\r\n    }\r\n  }, [interval, ...deps]);\r\n}\r\n"
+    }
+  ]
+}

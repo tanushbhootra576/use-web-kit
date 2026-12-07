@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-infinite-scroll",
+  "type": "registry:hook",
+  "title": "useInfiniteScroll",
+  "description": "useInfiniteScroll hook from use-web-kit/dom.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "hooks/useInfiniteScroll.ts",
+      "type": "registry:hook",
+      "content": "\"use client\";\r\n\r\nimport { useState, useCallback, useEffect, useRef } from \"react\";\r\nimport { useSmartIntersection } from \"./useSmartIntersection\";\r\n\r\nexport interface UseInfiniteScrollOptions {\r\n  onLoadMore: () => void | Promise<void>;\r\n  hasMore: boolean;\r\n  threshold?: number;\r\n  rootMargin?: string;\r\n  enabled?: boolean;\r\n}\r\n\r\nexport function useInfiniteScroll(options: UseInfiniteScrollOptions): {\r\n  sentinelRef: (el: Element | null) => (() => void) | void;\r\n  isLoading: boolean;\r\n  error: Error | null;\r\n  resetError: () => void;\r\n} {\r\n  const {\r\n    onLoadMore,\r\n    hasMore,\r\n    threshold = 0.1,\r\n    rootMargin = \"200px\",\r\n    enabled = true,\r\n  } = options;\r\n  const [isLoading, setIsLoading] = useState(false);\r\n  const [error, setError] = useState<Error | null>(null);\r\n\r\n  const mountedRef = useRef(true);\r\n  useEffect(() => {\r\n    mountedRef.current = true;\r\n    return () => {\r\n      mountedRef.current = false;\r\n    };\r\n  }, []);\r\n\r\n  const isLoadingRef = useRef(isLoading);\r\n  isLoadingRef.current = isLoading;\r\n\r\n  const onLoadMoreRef = useRef(onLoadMore);\r\n  onLoadMoreRef.current = onLoadMore;\r\n\r\n  const hasMoreRef = useRef(hasMore);\r\n  hasMoreRef.current = hasMore;\r\n\r\n  const enabledRef = useRef(enabled);\r\n  enabledRef.current = enabled;\r\n\r\n  const triggerLoad = useCallback(() => {\r\n    if (isLoadingRef.current || !hasMoreRef.current || !enabledRef.current) return;\r\n\r\n    isLoadingRef.current = true;\r\n    setIsLoading(true);\r\n    setError(null);\r\n\r\n    Promise.resolve()\r\n      .then(() => onLoadMoreRef.current())\r\n      .catch((err) => {\r\n        if (mountedRef.current) {\r\n          setError(err instanceof Error ? err : new Error(String(err)));\r\n        }\r\n      })\r\n      .finally(() => {\r\n        isLoadingRef.current = false;\r\n        if (mountedRef.current) {\r\n          setIsLoading(false);\r\n        }\r\n      });\r\n  }, []);\r\n\r\n  const { ref } = useSmartIntersection({\r\n    rootMargin,\r\n    threshold,\r\n    onIntersect: useCallback(\r\n      (entry: IntersectionObserverEntry) => {\r\n        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {\r\n          triggerLoad();\r\n        }\r\n      },\r\n      [threshold, triggerLoad],\r\n    ),\r\n  });\r\n\r\n  const resetError = useCallback(() => {\r\n    setError(null);\r\n  }, []);\r\n\r\n  return { sentinelRef: ref, isLoading, error, resetError };\r\n}\r\n"
+    }
+  ]
+}
