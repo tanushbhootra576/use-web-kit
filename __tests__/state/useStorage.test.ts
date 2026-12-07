@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
-import useStorage, { StorageType } from "../useStorage";
+import useStorage, { StorageType } from "../../src/state/useStorage";
 
 // Mock localStorage
 const localStorageMock = (() => {

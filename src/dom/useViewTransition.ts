@@ -1,57 +1,79 @@
 "use client";
 
-import { useCallback, useReducer } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { UseViewTransitionReturn } from "../core/types";
 
-interface State {
-  isTransitioning: boolean;
-  isSupported: boolean;
+interface ViewTransitionLike {
+  finished: Promise<void>;
+  skipTransition?: () => void;
 }
 
-type Action = 
-  | { type: "START" }
-  | { type: "FINISH" };
-
-function reducer(state: State, action: Action): State {
-  switch (action.type) {
-    case "START":
-      return { ...state, isTransitioning: true };
-    case "FINISH":
-      return { ...state, isTransitioning: false };
-    default:
-      return state;
-  }
+interface DocumentWithViewTransition {
+  startViewTransition(updateCallback: () => void | Promise<void>): ViewTransitionLike;
 }
+
+const emptySubscribe = () => () => {};
+const getClientSupported = () =>
+  typeof document !== "undefined" && "startViewTransition" in document;
+const getServerSupported = () => false;
 
 /**
- * Wraps the native View Transitions API with a React-safe wrapper.
- * Falls back gracefully if API not supported.
+ * Wraps the native View Transitions API with an SSR-safe React wrapper.
+ * Falls back gracefully if the API is not supported.
  */
 export function useViewTransition(): UseViewTransitionReturn {
-  const [state, dispatch] = useReducer(reducer, {
-    isTransitioning: false,
-    isSupported: typeof document !== "undefined" && "startViewTransition" in document,
-  });
+  const isSupported = useSyncExternalStore(
+    emptySubscribe,
+    getClientSupported,
+    getServerSupported,
+  );
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const activeTransitionRef = useRef<ViewTransitionLike | null>(null);
+  const mountedRef = useRef(true);
 
-  const startTransition = useCallback(async (updateFn: () => void | Promise<void>) => {
-    if (!state.isSupported) {
-      await updateFn();
-      return;
-    }
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      activeTransitionRef.current?.skipTransition?.();
+      activeTransitionRef.current = null;
+    };
+  }, []);
 
-    dispatch({ type: "START" });
+  const startTransition = useCallback(
+    async (updateFn: () => void | Promise<void>) => {
+      if (!isSupported) {
+        await updateFn();
+        return;
+      }
 
-    try {
-      const transition = (document as any).startViewTransition(updateFn);
-      await transition.finished;
-    } finally {
-      dispatch({ type: "FINISH" });
-    }
-  }, [state.isSupported]);
+      if (mountedRef.current) {
+        setIsTransitioning(true);
+      }
+
+      try {
+        const doc = document as unknown as DocumentWithViewTransition;
+        const transition = doc.startViewTransition(updateFn);
+        activeTransitionRef.current = transition;
+        await transition.finished;
+      } catch (err) {
+        // Ignore AbortError when a transition is skipped or superseded
+        if (!(err instanceof DOMException && err.name === "AbortError")) {
+          throw err;
+        }
+      } finally {
+        activeTransitionRef.current = null;
+        if (mountedRef.current) {
+          setIsTransitioning(false);
+        }
+      }
+    },
+    [isSupported],
+  );
 
   return {
     startTransition,
-    isTransitioning: state.isTransitioning,
-    isSupported: state.isSupported,
+    isTransitioning,
+    isSupported,
   };
 }

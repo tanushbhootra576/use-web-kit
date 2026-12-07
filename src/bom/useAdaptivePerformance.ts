@@ -10,19 +10,39 @@ export interface AdaptivePerformanceMetrics {
   effectiveType?: string;
 }
 
+interface NetworkInformationLike extends EventTarget {
+  effectiveType?: string;
+  saveData?: boolean;
+}
+
+interface NavigatorWithDeviceInfo extends Navigator {
+  deviceMemory?: number;
+  connection?: NetworkInformationLike;
+  mozConnection?: NetworkInformationLike;
+  webkitConnection?: NetworkInformationLike;
+}
+
+const SERVER_SNAPSHOT: AdaptivePerformanceMetrics = { tier: "high" };
+
 // Ensure the snapshot is stable by caching it
 let currentSnapshot: AdaptivePerformanceMetrics = { tier: "high" };
 let isInitialized = false;
 
+function getConnection(): NetworkInformationLike | null {
+  if (typeof navigator === "undefined") return null;
+  const nav = navigator as NavigatorWithDeviceInfo;
+  return nav.connection || nav.mozConnection || nav.webkitConnection || null;
+}
+
 function getMetrics(): AdaptivePerformanceMetrics {
   if (typeof window === "undefined" || typeof navigator === "undefined") {
-    return { tier: "high" }; // Safe default for SSR
+    return SERVER_SNAPSHOT;
   }
 
-  const nav = navigator as any;
+  const nav = navigator as NavigatorWithDeviceInfo;
   const hardwareConcurrency = nav.hardwareConcurrency || 4;
   const deviceMemory = nav.deviceMemory || 4;
-  const connection = nav.connection || nav.mozConnection || nav.webkitConnection;
+  const connection = getConnection();
   
   const effectiveType = connection?.effectiveType || "4g";
   const saveData = connection?.saveData || false;
@@ -71,24 +91,22 @@ function updateSnapshot() {
 // Module-level listener management
 const listeners = new Set<() => void>();
 
+function handleNetworkChange(): void {
+  updateSnapshot();
+  listeners.forEach((listener) => listener());
+}
+
 function subscribe(callback: () => void) {
   listeners.add(callback);
-  
-  // Setup global event listener for network changes if this is the first subscriber
-  const connection = typeof navigator !== 'undefined' ? (navigator as any).connection : null;
-  
-  const handleNetworkChange = () => {
-    updateSnapshot();
-    listeners.forEach((listener) => listener());
-  };
 
-  if (listeners.size === 1 && connection) {
+  const connection = getConnection();
+  if (listeners.size === 1 && connection && typeof connection.addEventListener === "function") {
     connection.addEventListener("change", handleNetworkChange);
   }
 
   return () => {
     listeners.delete(callback);
-    if (listeners.size === 0 && connection) {
+    if (listeners.size === 0 && connection && typeof connection.removeEventListener === "function") {
       connection.removeEventListener("change", handleNetworkChange);
     }
   };
@@ -102,8 +120,8 @@ function getSnapshot() {
   return currentSnapshot;
 }
 
-function getServerSnapshot() {
-  return { tier: "high" as PerformanceTier };
+function getServerSnapshot(): AdaptivePerformanceMetrics {
+  return SERVER_SNAPSHOT;
 }
 
 export function useAdaptivePerformance(): AdaptivePerformanceMetrics {

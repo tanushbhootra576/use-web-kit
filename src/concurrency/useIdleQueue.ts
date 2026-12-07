@@ -39,6 +39,7 @@ export function useIdleQueue(options: UseIdleQueueOptions = {}): UseIdleQueueRet
     }, []);
 
     const processQueue = useCallback(() => {
+        handleRef.current = null;
         if (unmountedRef.current || processingRef.current) return;
 
         const task = queueRef.current.shift();
@@ -73,7 +74,7 @@ export function useIdleQueue(options: UseIdleQueueOptions = {}): UseIdleQueueRet
             queueRef.current.push(task);
             setQueueLength(queueRef.current.length);
 
-            if (!processingRef.current) {
+            if (!processingRef.current && handleRef.current === null) {
                 schedule(processQueue);
             }
         },

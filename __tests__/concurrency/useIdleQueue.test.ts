@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react';
-import { useIdleQueue } from '../useIdleQueue';
+import { useIdleQueue } from '../../src/concurrency/useIdleQueue';
 
 function mockRequestIdleCallback() {
     let nextId = 1;

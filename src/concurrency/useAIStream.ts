@@ -1,4 +1,4 @@
-import { useCallback, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 import type { UseAIStreamReturn, AIStreamState } from "../core/types";
 
 type Action =
@@ -25,7 +25,32 @@ function reducer(state: AIStreamState, action: Action): AIStreamState {
   }
 }
 
-export function useAIStream(): UseAIStreamReturn {
+function extractSSEPayload(data: string): string {
+  try {
+    const parsed = JSON.parse(data) as {
+      choices?: Array<{ delta?: { content?: string }; text?: string }>;
+      delta?: { text?: string };
+      response?: string;
+    };
+    if (parsed.choices?.[0]?.delta?.content) {
+      return parsed.choices[0].delta.content;
+    }
+    if (parsed.choices?.[0]?.text) {
+      return parsed.choices[0].text;
+    }
+    if (parsed.delta?.text) {
+      return parsed.delta.text;
+    }
+    if (typeof parsed.response === "string") {
+      return parsed.response;
+    }
+    return data;
+  } catch {
+    return data;
+  }
+}
+
+export function useAIStream(): UseAIStreamReturn & { reset: () => void } {
   const [state, dispatch] = useReducer(reducer, {
     text: "",
     done: false,
@@ -34,6 +59,7 @@ export function useAIStream(): UseAIStreamReturn {
   });
 
   const abortControllerRef = useRef<AbortController | null>(null);
+  const mountedRef = useRef(true);
 
   const abort = useCallback(() => {
     if (abortControllerRef.current) {
@@ -42,28 +68,46 @@ export function useAIStream(): UseAIStreamReturn {
     }
   }, []);
 
+  const reset = useCallback(() => {
+    abort();
+    if (mountedRef.current) {
+      dispatch({ type: "RESET" });
+    }
+  }, [abort]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      abort();
+    };
+  }, [abort]);
+
   const stream = useCallback(async (source: Response | ReadableStream<Uint8Array>) => {
-    abort(); // Cancel previous stream if any
-    
+    abort();
+
     const controller = new AbortController();
     abortControllerRef.current = controller;
-    
-    dispatch({ type: "START" });
+
+    if (mountedRef.current) {
+      dispatch({ type: "START" });
+    }
+
+    let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
 
     try {
-      let readableStream: ReadableStream<Uint8Array>;
-      
-      if (source instanceof Response) {
-        if (!source.body) {
-          throw new Error("Response body is empty");
-        }
-        readableStream = source.body;
-      } else {
-        readableStream = source;
-      }
+      const readableStream =
+        typeof Response !== "undefined" && source instanceof Response
+          ? (() => {
+              if (!source.body) throw new Error("Response body is empty");
+              return source.body;
+            })()
+          : (source as ReadableStream<Uint8Array>);
 
-      const reader = readableStream.getReader();
+      reader = readableStream.getReader();
       const decoder = new TextDecoder("utf-8");
+      let lineBuffer = "";
+      let isSSE = false;
 
       while (true) {
         if (controller.signal.aborted) {
@@ -73,60 +117,86 @@ export function useAIStream(): UseAIStreamReturn {
         const { value, done } = await reader.read();
 
         if (done) {
+          // Flush any remaining buffered text
+          const trailing = lineBuffer + decoder.decode();
+          if (trailing) {
+            let finalChunk = "";
+            if (isSSE) {
+              if (trailing.startsWith("data: ")) {
+                const data = trailing.slice(6).trim();
+                if (data && data !== "[DONE]") {
+                  finalChunk = extractSSEPayload(data);
+                }
+              }
+            } else {
+              finalChunk = trailing;
+            }
+            if (finalChunk && mountedRef.current) {
+              dispatch({ type: "CHUNK", chunk: finalChunk });
+            }
+          }
           break;
         }
 
         if (value) {
-          const chunk = decoder.decode(value, { stream: true });
-          // Basic handling of Server-Sent Events (SSE) format
-          const lines = chunk.split("\n");
-          let textChunk = "";
-          
-          for (const line of lines) {
-            if (line.startsWith("data: ")) {
-              const data = line.slice(6).trim();
-              if (data === "[DONE]") {
-                continue;
-              }
-              try {
-                // Try to parse as JSON if it's SSE JSON chunks (common in OpenAI compatible APIs)
-                const parsed = JSON.parse(data);
-                // Extract common text fields if present, else just append raw string
-                if (parsed.choices && parsed.choices[0]?.delta?.content) {
-                  textChunk += parsed.choices[0].delta.content;
-                } else if (parsed.response) { // Ollama style
-                   textChunk += parsed.response;
-                } else {
-                   textChunk += data;
-                }
-              } catch (e) {
-                // If not JSON, just append the raw data
-                textChunk += data;
-              }
-            } else if (!line.startsWith("event:") && line.trim() !== "") {
-              // Raw text stream fallback
-              textChunk += line + "\n";
-            }
-          }
-          
-          // If no specific SSE processing resulted in text, maybe it's just raw text without SSE format
-          if (!textChunk && chunk && !chunk.includes("data: ")) {
-             textChunk = chunk;
+          const decoded = decoder.decode(value, { stream: true });
+          if (!isSSE && (lineBuffer + decoded).includes("data: ")) {
+            isSSE = true;
           }
 
-          if (textChunk) {
+          if (!isSSE) {
+            if (decoded && mountedRef.current) {
+              dispatch({ type: "CHUNK", chunk: decoded });
+            }
+            continue;
+          }
+
+          lineBuffer += decoded;
+          const lines = lineBuffer.split("\n");
+          // Keep the last potentially incomplete line in the buffer
+          lineBuffer = lines.pop() ?? "";
+
+          let textChunk = "";
+          for (const rawLine of lines) {
+            const line = rawLine.replace(/\r$/, "");
+            if (line.startsWith("data: ")) {
+              const data = line.slice(6).trim();
+              if (data === "[DONE]" || data === "") continue;
+              textChunk += extractSSEPayload(data);
+            }
+          }
+
+          if (textChunk && mountedRef.current) {
             dispatch({ type: "CHUNK", chunk: textChunk });
           }
         }
       }
 
-      dispatch({ type: "DONE" });
+      if (mountedRef.current) {
+        dispatch({ type: "DONE" });
+      }
     } catch (err) {
       const error = err instanceof Error ? err : new Error(String(err));
-      if (error.message !== "Stream cancelled") {
-        dispatch({ type: "ERROR", error });
+      if (!mountedRef.current) return;
+      if (error.message === "Stream cancelled" || error.name === "AbortError") {
+        dispatch({ type: "DONE" });
       } else {
-        dispatch({ type: "DONE" }); // Stop streaming cleanly on abort
+        dispatch({ type: "ERROR", error });
+      }
+    } finally {
+      if (reader) {
+        try {
+          if (controller.signal.aborted) {
+            await reader.cancel();
+          }
+        } catch {
+          // Reader already closed
+        }
+        try {
+          reader.releaseLock();
+        } catch {
+          // Lock already released
+        }
       }
     }
   }, [abort]);
@@ -135,5 +205,6 @@ export function useAIStream(): UseAIStreamReturn {
     ...state,
     stream,
     abort,
+    reset,
   };
 }

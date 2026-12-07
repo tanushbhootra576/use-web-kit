@@ -1,4 +1,4 @@
-import { useCallback, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer, useRef } from "react";
 
 export interface ChunkedTaskState<TOut> {
   isRunning: boolean;
@@ -34,9 +34,14 @@ function reducer<TOut>(
   }
 }
 
+interface GlobalWithScheduler {
+  scheduler?: { yield?: () => Promise<void> };
+}
+
 function yieldToMain(): Promise<void> {
-  if (typeof (globalThis as any).scheduler?.yield === "function") {
-    return (globalThis as any).scheduler.yield();
+  const sched = (globalThis as GlobalWithScheduler).scheduler;
+  if (typeof sched?.yield === "function") {
+    return sched.yield();
   }
   if (typeof MessageChannel !== "undefined") {
     return new Promise((resolve) => {
@@ -71,6 +76,16 @@ export function useChunkedTask<TIn, TOut>(options: UseChunkedTaskOptions = {}) {
   });
 
   const abortControllerRef = useRef<AbortController | null>(null);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
+    };
+  }, []);
 
   const run = useCallback(
     async (
@@ -100,16 +115,20 @@ export function useChunkedTask<TIn, TOut>(options: UseChunkedTaskOptions = {}) {
           // Calculate time spent. Yield if we exceeded the chunk budget.
           const now = performance.now();
           if (now - start >= chunkTimeMs) {
-            dispatch({ type: "PROGRESS", progress: i / total });
+            if (mountedRef.current) {
+              dispatch({ type: "PROGRESS", progress: i / total });
+            }
             await yieldToMain();
             start = performance.now(); // reset timer after yielding
           }
         }
-        dispatch({ type: "SUCCESS", result: results });
+        if (mountedRef.current) {
+          dispatch({ type: "SUCCESS", result: results });
+        }
         return results;
       } catch (err) {
         const error = err instanceof Error ? err : new Error(String(err));
-        if (error.message !== "Task cancelled") {
+        if (mountedRef.current && error.message !== "Task cancelled") {
           dispatch({ type: "ERROR", error });
         }
         throw error;

@@ -33,6 +33,16 @@ function update(): void {
   notify();
 }
 
+function onFocus(): void {
+  currentSnapshot = { ...currentSnapshot, focused: true };
+  notify();
+}
+
+function onBlur(): void {
+  currentSnapshot = { ...currentSnapshot, focused: false };
+  notify();
+}
+
 function onFreeze(): void {
   currentSnapshot = { ...currentSnapshot, frozen: true };
   notify();
@@ -45,13 +55,30 @@ function onPageHide(): void {
 
 let initialized = false;
 
+function teardownListeners(): void {
+  if (!initialized || typeof window === "undefined") return;
+  initialized = false;
+
+  document.removeEventListener("visibilitychange", update);
+  window.removeEventListener("focus", onFocus);
+  window.removeEventListener("blur", onBlur);
+  window.removeEventListener("pagehide", onPageHide);
+
+  try {
+    document.removeEventListener("freeze", onFreeze);
+  } catch {
+    // freeze event not supported in all browsers
+  }
+}
+
 function ensureListeners(): void {
   if (initialized || typeof window === "undefined") return;
   initialized = true;
+  currentSnapshot = readState();
 
   document.addEventListener("visibilitychange", update);
-  window.addEventListener("focus", update);
-  window.addEventListener("blur", update);
+  window.addEventListener("focus", onFocus);
+  window.addEventListener("blur", onBlur);
   window.addEventListener("pagehide", onPageHide);
 
   try {
@@ -76,6 +103,9 @@ export function usePageLifecycle(): PageLifecycle {
     listeners.add(onStoreChange);
     return () => {
       listeners.delete(onStoreChange);
+      if (listeners.size === 0) {
+        teardownListeners();
+      }
     };
   }, []);
 

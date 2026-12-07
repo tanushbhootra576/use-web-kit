@@ -1,5 +1,5 @@
 import { renderHook, act, waitFor } from "@testing-library/react";
-import { usePermission } from "../usePermission";
+import { usePermission } from "../../src/bom/usePermission";
 
 // Mock navigator.permissions
 const createMockPermissions = (supported: boolean = true) => {
@@ -141,7 +141,7 @@ describe("usePermission", () => {
 
   it("requests permission successfully", async () => {
     const mockPerms = createMockPermissions(true);
-    mockPerms!.request.mockResolvedValue("granted");
+    mockPerms!.request.mockResolvedValue({ state: "granted" });
 
     const { result } = renderHook(() => usePermission("camera"));
 
@@ -168,45 +168,78 @@ describe("usePermission", () => {
     expect(permissionState).toBe("denied");
   });
 
-  it("listens to permission changes", async () => {
+  it("listens to permission changes on PermissionStatus", async () => {
     const mockPerms = createMockPermissions(true);
-    mockPerms!.query.mockResolvedValue({ state: "granted" });
+    const statusListeners: Record<string, Array<() => void>> = { change: [] };
+    const mockStatus = {
+      state: "granted" as PermissionState,
+      addEventListener: jest.fn((ev: string, cb: () => void) => {
+        statusListeners[ev] = statusListeners[ev] || [];
+        statusListeners[ev].push(cb);
+      }),
+      removeEventListener: jest.fn(),
+    };
+    mockPerms!.query.mockResolvedValue(mockStatus);
 
-    const { result } = renderHook(() => usePermission("camera"));
+    renderHook(() => usePermission("camera"));
 
-    expect(mockPerms!.addEventListener).toHaveBeenCalledWith(
-      "change",
-      expect.any(Function),
-    );
+    await waitFor(() => {
+      expect(mockStatus.addEventListener).toHaveBeenCalledWith(
+        "change",
+        expect.any(Function),
+      );
+    });
   });
 
   it("updates state when permission changes", async () => {
     const mockPerms = createMockPermissions(true);
-    mockPerms!.query.mockResolvedValue({ state: "granted" });
+    const statusListeners: Record<string, Array<() => void>> = { change: [] };
+    const mockStatus = {
+      state: "granted" as PermissionState,
+      addEventListener: jest.fn((ev: string, cb: () => void) => {
+        statusListeners[ev] = statusListeners[ev] || [];
+        statusListeners[ev].push(cb);
+      }),
+      removeEventListener: jest.fn(),
+    };
+    mockPerms!.query.mockResolvedValue(mockStatus);
 
-    const { result, rerender } = renderHook(() => usePermission("camera"));
+    const { result } = renderHook(() => usePermission("camera"));
 
-    // Simulate permission change
-    mockPerms!.query.mockResolvedValue({ state: "denied" });
+    await waitFor(() => {
+      expect(result.current.state).toBe("granted");
+      expect(statusListeners.change.length).toBe(1);
+    });
 
-    // Trigger the change listener
-    const changeCallback = mockPerms!._listeners.change[0];
+    mockStatus.state = "denied";
     await act(async () => {
-      await changeCallback();
+      statusListeners.change[0]();
     });
 
     expect(result.current.state).toBe("denied");
   });
 
-  it("cleans up listeners on unmount", () => {
+  it("cleans up listeners on unmount", async () => {
     const mockPerms = createMockPermissions(true);
-    mockPerms!.query.mockResolvedValue({ state: "granted" });
+    const mockStatus = {
+      state: "granted" as PermissionState,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    };
+    mockPerms!.query.mockResolvedValue(mockStatus);
 
     const { unmount } = renderHook(() => usePermission("camera"));
 
+    await waitFor(() => {
+      expect(mockStatus.addEventListener).toHaveBeenCalledWith(
+        "change",
+        expect.any(Function),
+      );
+    });
+
     unmount();
 
-    expect(mockPerms!.removeEventListener).toHaveBeenCalledWith(
+    expect(mockStatus.removeEventListener).toHaveBeenCalledWith(
       "change",
       expect.any(Function),
     );

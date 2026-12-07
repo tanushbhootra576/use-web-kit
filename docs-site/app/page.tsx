@@ -10,9 +10,10 @@ import FrameGraph from '@/components/FrameGraph';
 import InstallTerminal from '@/components/InstallTerminal';
 import ArchitectureWall from '@/components/ArchitectureWall';
 import GithubStarButton from '@/components/GithubStarButton';
+import LiveStressTest from '@/components/LiveStressTest';
 
 const STATS = [
-  { value: "20", label: "Production Hooks", sub: "Across 5 domains" },
+  { value: "31", label: "Production Hooks", sub: "Across 5 domains" },
   { value: "0",  label: "Dependencies",     sub: "Native APIs only" },
   { value: "<3KB", label: "Bundle Size",    sub: "Tree-shaken ESM" },
   { value: "100%", label: "TypeScript",     sub: "Full inference" },
@@ -170,6 +171,7 @@ export default function LandingPage() {
         </div>
         <BentoGrid />
         <FrameGraph />
+        <LiveStressTest />
       </section>
 
       {/* ─── 5. INSTALL ──────────────────────────────────────────────── */}

@@ -49,14 +49,34 @@ function updateSnapshot(): void {
 // Wire up global listeners once (module-level, not per-component).
 let initialized = false;
 
+function teardownListeners(): void {
+  if (!initialized || typeof window === "undefined") return;
+  initialized = false;
+
+  window.removeEventListener("online", updateSnapshot);
+  window.removeEventListener("offline", updateSnapshot);
+
+  const conn = getConnection();
+  if (conn && typeof conn.removeEventListener === "function") {
+    conn.removeEventListener("change", updateSnapshot);
+  }
+}
+
 function ensureListeners(): void {
   if (initialized || typeof window === "undefined") return;
   initialized = true;
 
+  const conn = getConnection();
+  currentSnapshot = {
+    online: typeof navigator !== "undefined" ? navigator.onLine : true,
+    effectiveType: conn?.effectiveType,
+    downlink: conn?.downlink,
+    rtt: conn?.rtt,
+  };
+
   window.addEventListener("online", updateSnapshot);
   window.addEventListener("offline", updateSnapshot);
 
-  const conn = getConnection();
   if (conn && typeof conn.addEventListener === "function") {
     conn.addEventListener("change", updateSnapshot);
   }
@@ -77,6 +97,9 @@ export function useNetworkStatus(): NetworkStatus {
     listeners.add(onStoreChange);
     return () => {
       listeners.delete(onStoreChange);
+      if (listeners.size === 0) {
+        teardownListeners();
+      }
     };
   }, []);
 

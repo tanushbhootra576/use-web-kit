@@ -123,7 +123,11 @@ export function usePermission(name: PermissionName): UsePermissionReturn {
             setState(status.state);
 
             // Register change listener on the PermissionStatus object.
-            status.addEventListener("change", handleChange);
+            if (typeof status.addEventListener === "function") {
+              status.addEventListener("change", handleChange);
+            } else if ("onchange" in status) {
+              status.onchange = handleChange;
+            }
           })
           .catch(() => {
             // Query failed -- keep the initial state.
@@ -137,7 +141,11 @@ export function usePermission(name: PermissionName): UsePermissionReturn {
       isActive = false;
       // Clean up the listener from the PermissionStatus object.
       if (permissionStatus) {
-        permissionStatus.removeEventListener("change", handleChange);
+        if (typeof permissionStatus.removeEventListener === "function") {
+          permissionStatus.removeEventListener("change", handleChange);
+        } else if ("onchange" in permissionStatus) {
+          permissionStatus.onchange = null;
+        }
       }
     };
   }, [name]);

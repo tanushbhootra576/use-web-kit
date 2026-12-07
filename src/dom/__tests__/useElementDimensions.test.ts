@@ -24,7 +24,7 @@ describe("useElementDimensions", () => {
     expect(result.current.dimensions).toBeNull();
   });
 
-  it("should update dimensions when ResizeObserver triggers", () => {
+  it("should update dimensions when ResizeObserver triggers", async () => {
     const { result } = renderHook(() => useElementDimensions());
     const node = document.createElement("div");
 
@@ -32,7 +32,7 @@ describe("useElementDimensions", () => {
       result.current.ref(node);
     });
 
-    act(() => {
+    await act(async () => {
       resizeCallback(
         [
           {
@@ -42,6 +42,7 @@ describe("useElementDimensions", () => {
         ],
         {} as any
       );
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
     });
 
     expect(result.current.dimensions).toEqual({

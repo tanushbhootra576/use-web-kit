@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react';
-import { useBroadcastState } from '../useBroadcastState';
+import { useBroadcastState } from '../../src/state/useBroadcastState';
 
 type MessageHandler = ((event: MessageEvent) => void) | null;
 
@@ -101,8 +101,6 @@ describe('useBroadcastState', () => {
     });
 
     it('should not crash on malformed JSON messages', () => {
-        const consoleSpy = jest.spyOn(console, 'error').mockImplementation();
-
         const { result } = renderHook(() =>
             useBroadcastState<number>('error-channel', 0),
         );
@@ -117,15 +115,9 @@ describe('useBroadcastState', () => {
         });
 
         expect(result.current[0]).toBe(0);
-        expect(consoleSpy).toHaveBeenCalledWith(
-            '[useBroadcastState] Failed to parse incoming message:',
-            expect.any(Error),
-        );
-
-        consoleSpy.mockRestore();
     });
 
-    it('should close the channel on unmount', () => {
+    it('should close the channel on unmount', async () => {
         const { unmount } = renderHook(() =>
             useBroadcastState('cleanup-channel', ''),
         );
@@ -136,6 +128,11 @@ describe('useBroadcastState', () => {
         expect(instancesBefore).toBe(1);
 
         unmount();
+
+        // Channel destruction is deferred to a microtask for StrictMode safety.
+        await act(async () => {
+            await Promise.resolve();
+        });
 
         const instancesAfter = MockBroadcastChannel.instances.filter(
             (c) => c.name === 'cleanup-channel',

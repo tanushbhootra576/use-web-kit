@@ -1,5 +1,5 @@
 import { renderHook, act, waitFor } from "@testing-library/react";
-import { useMediaControls } from "../useMediaControls";
+import { useMediaControls } from "../../src/dom/useMediaControls";
 
 // Mock HTMLMediaElement
 class MockMediaElement {

@@ -403,4 +403,161 @@ function init() {
   console.log(' Read skills/README.md to get started.');
 }
 
-init();
+const DOCTOR_RULES = [
+  {
+    id: 'O(N) IntersectionObserver',
+    pattern: /new\s+IntersectionObserver\s*\(/,
+    replacement: 'useSmartIntersection',
+    reason: 'Creates 1 observer per component. Replace with O(1) global singleton.'
+  },
+  {
+    id: 'O(N) ResizeObserver',
+    pattern: /new\s+ResizeObserver\s*\(/,
+    replacement: 'useElementDimensions',
+    reason: 'Creates 1 ResizeObserver per component. Replace with O(1) RAF-batched singleton.'
+  },
+  {
+    id: 'SSR-unsafe Storage read',
+    pattern: /useState\s*\(\s*(?:window\.)?(?:localStorage|sessionStorage)\.getItem/,
+    replacement: 'useDebouncedStorage / useStorage',
+    reason: 'Causes Next.js hydration mismatches. Replace with useSyncExternalStore-backed storage.'
+  },
+  {
+    id: 'Unmanaged BroadcastChannel',
+    pattern: /new\s+BroadcastChannel\s*\(/,
+    replacement: 'useBroadcastState',
+    reason: 'Risks leaked channels. Replace with ref-counted cross-tab singleton.'
+  },
+  {
+    id: 'Raw Web Worker',
+    pattern: /new\s+Worker\s*\(/,
+    replacement: 'useWorkerPool',
+    reason: 'No pooling, queueing, or cancellation. Replace with auto-scaled worker pool.'
+  },
+  {
+    id: 'Unbatched Scroll/Resize Listener',
+    pattern: /window\.addEventListener\s*\(\s*['"](?:scroll|resize)['"]/,
+    replacement: 'useScrollProgress / useWindowSize',
+    reason: 'Fires at up to 120Hz without RAF batching. Replace with RAF-coalesced singleton.'
+  }
+];
+
+const IGNORE_DIRS = new Set(['node_modules', '.next', 'dist', '.git', 'build', 'out', 'coverage']);
+const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs']);
+
+function walkFiles(dir, out = []) {
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      if (!IGNORE_DIRS.has(entry.name)) {
+        walkFiles(path.join(dir, entry.name), out);
+      }
+    } else if (SCAN_EXTS.has(path.extname(entry.name))) {
+      out.push(path.join(dir, entry.name));
+    }
+  }
+  return out;
+}
+
+function doctor(targetDir) {
+  const root = path.resolve(process.cwd(), targetDir || '.');
+  console.log(`\n\x1b[32muse-web-kit doctor\x1b[0m — scanning ${root}\n`);
+
+  const files = walkFiles(root);
+  const findings = [];
+
+  for (const filePath of files) {
+    const rel = path.relative(root, filePath);
+    const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+    lines.forEach((line, idx) => {
+      for (const rule of DOCTOR_RULES) {
+        if (rule.pattern.test(line)) {
+          findings.push({
+            file: rel,
+            line: idx + 1,
+            rule: rule.id,
+            replacement: rule.replacement,
+            reason: rule.reason
+          });
+        }
+      }
+    });
+  }
+
+  console.log(`Scanned ${files.length} source files.\n`);
+
+  if (findings.length === 0) {
+    console.log('\x1b[32m✓ Zero anti-patterns detected!\x1b[0m Your app is O(1) clean.\n');
+    return;
+  }
+
+  console.log(`\x1b[33mFound ${findings.length} optimization opportunit${findings.length === 1 ? 'y' : 'ies'}:\x1b[0m\n`);
+  for (const f of findings) {
+    console.log(`  \x1b[36m${f.file}:${f.line}\x1b[0m  [\x1b[33m${f.rule}\x1b[0m]`);
+    console.log(`    → Replace with \x1b[32m${f.replacement}\x1b[0m — ${f.reason}\n`);
+  }
+  console.log('Install: \x1b[1mnpm install use-web-kit\x1b[0m\n');
+}
+
+function listHooks() {
+  const catalog = {
+    'DOM Engine': [
+      'useElementDimensions', 'useSmartIntersection', 'useIntersection',
+      'useIntentObserver', 'useScrollProgress', 'useInfiniteScroll',
+      'useMediaControls', 'useViewTransition', 'useKeyboardShortcut'
+    ],
+    'Concurrency Engine': [
+      'useChunkedTask', 'useWorkerPool', 'useSharedWorkerPool',
+      'useIdleQueue', 'useAdaptivePolling', 'useAIStream',
+      'useDebounce', 'useDebouncedCallback', 'useThrottle', 'useThrottledCallback'
+    ],
+    'State & Storage': [
+      'useHeavyStorage', 'useDebouncedStorage', 'useStorage',
+      'useBroadcastState', 'useOptimisticQueue'
+    ],
+    'Network & BOM': [
+      'useNetworkStatus', 'usePageLifecycle', 'usePermission',
+      'useAdaptivePerformance', 'useClipboard', 'useLockBodyScroll', 'useWindowSize'
+    ],
+    'Pipelines': [
+      'useEventPipeline', 'useActionPipeline'
+    ]
+  };
+
+  console.log('\n\x1b[32muse-web-kit\x1b[0m — Zero-Cost React 19 Hooks\n');
+  for (const [domain, hooks] of Object.entries(catalog)) {
+    console.log(`\x1b[1m${domain}\x1b[0m`);
+    console.log(`  ${hooks.join(', ')}\n`);
+  }
+}
+
+function printHelp() {
+  console.log(`
+\x1b[32muse-web-kit\x1b[0m CLI
+
+Usage:
+  npx use-web-kit [command]
+
+Commands:
+  doctor [dir]   Scan a React/Next.js codebase for O(N) observers, unbatched listeners, and SSR storage bugs
+  list           List all exported hooks by domain
+  init           Scaffold the ./skills/ AI & architecture kit (default)
+  --help, -h     Show this help message
+`);
+}
+
+const [, , cmd, arg] = process.argv;
+if (cmd === 'doctor') {
+  doctor(arg);
+} else if (cmd === 'list') {
+  listHooks();
+} else if (cmd === '--help' || cmd === '-h') {
+  printHelp();
+} else {
+  init();
+}

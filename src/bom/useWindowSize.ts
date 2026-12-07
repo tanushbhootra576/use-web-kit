@@ -40,6 +40,10 @@ function handleResize(): void {
 export function useWindowSize(): WindowSize {
   const subscribe = useCallback((onStoreChange: () => void): (() => void) => {
     if (subscriberCount === 0 && typeof window !== "undefined") {
+      currentSnapshot = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
       window.addEventListener("resize", handleResize);
     }
     subscriberCount++;

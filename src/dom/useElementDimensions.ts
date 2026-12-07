@@ -11,31 +11,43 @@ export type ElementDimensions = {
   left: number;
 };
 
-// Singleton ResizeObserver
+// Singleton ResizeObserver with RAF batching
 let resizeObserver: ResizeObserver | null = null;
 const elementCallbacks = new WeakMap<Element, Set<(rect: ElementDimensions) => void>>();
+const pendingDimensions = new Map<Element, ElementDimensions>();
 let observedCount = 0;
+let rafId: number | null = null;
+
+function flushDimensions(): void {
+  rafId = null;
+  pendingDimensions.forEach((dimensions, target) => {
+    const callbacks = elementCallbacks.get(target);
+    if (callbacks) {
+      callbacks.forEach((cb) => cb(dimensions));
+    }
+  });
+  pendingDimensions.clear();
+}
 
 function getResizeObserver() {
   if (typeof window === "undefined") return null;
   if (!resizeObserver) {
     resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const callbacks = elementCallbacks.get(entry.target);
-        if (callbacks) {
-          const rect = entry.contentRect;
-          const dimensions: ElementDimensions = {
-            width: rect.width,
-            height: rect.height,
-            x: rect.x,
-            y: rect.y,
-            top: rect.top,
-            right: rect.right,
-            bottom: rect.bottom,
-            left: rect.left,
-          };
-          callbacks.forEach((cb) => cb(dimensions));
-        }
+        const rect = entry.contentRect;
+        pendingDimensions.set(entry.target, {
+          width: rect.width,
+          height: rect.height,
+          x: rect.x,
+          y: rect.y,
+          top: rect.top,
+          right: rect.right,
+          bottom: rect.bottom,
+          left: rect.left,
+        });
+      }
+      if (rafId === null && pendingDimensions.size > 0) {
+        rafId = requestAnimationFrame(flushDimensions);
       }
     });
   }
@@ -61,6 +73,11 @@ export function useElementDimensions() {
             if (observedCount === 0) {
               observer.disconnect();
               resizeObserver = null;
+              if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+              pendingDimensions.clear();
             }
           } catch {
             // Node might already be unobserved or detached

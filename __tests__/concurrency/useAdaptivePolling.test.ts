@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { useAdaptivePolling } from '../useAdaptivePolling';
+import { useAdaptivePolling } from '../../src/concurrency/useAdaptivePolling';
 
 function simulateVisibility(state: 'visible' | 'hidden') {
     Object.defineProperty(document, 'visibilityState', {

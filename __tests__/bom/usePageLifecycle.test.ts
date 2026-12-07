@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
-import { usePageLifecycle } from "../usePageLifecycle";
+import { usePageLifecycle } from "../../src/bom/usePageLifecycle";
 
 function setVisibility(state: string) {
   Object.defineProperty(document, "visibilityState", {

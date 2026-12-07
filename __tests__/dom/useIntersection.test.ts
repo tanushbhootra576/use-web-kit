@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
-import useIntersection from "../useIntersection";
+import useIntersection from "../../src/dom/useIntersection";
 
 class MockIO {
   static instances: MockIO[] = [];

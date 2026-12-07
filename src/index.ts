@@ -1,11 +1,12 @@
-"use client";
-
 // ── BOM (Browser Object Model) ──
 export { useNetworkStatus } from "./bom/useNetworkStatus";
 export { usePageLifecycle } from "./bom/usePageLifecycle";
 export { usePermission } from "./bom/usePermission";
 export { useAdaptivePerformance } from "./bom/useAdaptivePerformance";
 export type { AdaptivePerformanceMetrics, PerformanceTier } from "./bom/useAdaptivePerformance";
+export { useClipboard } from "./bom/useClipboard";
+export { useLockBodyScroll, useLockBodyScrollImperative } from "./bom/useLockBodyScroll";
+export { useWindowSize } from "./bom/useWindowSize";
 
 // ── Concurrency & Offloading ──
 export { useAdaptivePolling } from "./concurrency/useAdaptivePolling";
@@ -28,6 +29,10 @@ export type { ElementDimensions } from "./dom/useElementDimensions";
 export { useIntentObserver } from "./dom/useIntentObserver";
 export type { UseIntentObserverOptions } from "./dom/useIntentObserver";
 export { useKeyboardShortcut } from "./dom/useKeyboardShortcut";
+export { useScrollProgress } from "./dom/useScrollProgress";
+export { useInfiniteScroll } from "./dom/useInfiniteScroll";
+export type { UseInfiniteScrollOptions } from "./dom/useInfiniteScroll";
+export { useViewTransition } from "./dom/useViewTransition";
 
 // ── Pipelines & Events ──
 export { useEventPipeline, useActionPipeline, PIPELINE_SKIP } from "./pipelines/useEventPipeline";
@@ -39,6 +44,7 @@ export { useDebouncedStorage } from "./state/useDebouncedStorage";
 export { useStorage } from "./state/useStorage";
 export { useHeavyStorage } from "./state/useHeavyStorage";
 export type { UseHeavyStorageReturn } from "./state/useHeavyStorage";
+export { useOptimisticQueue } from "./state/useOptimisticQueue";
 
 // ── Core Types ──
 export * from "./core/types";

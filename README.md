@@ -7,7 +7,7 @@
 
 A zero-dependency performance toolkit for React 19 and Next.js 15.
 
-Provides a suite of 26+ production-ready hooks that bypass standard React render cascades by leveraging **global singletons**, **RAF-batched state updates**, and **React 19 native ref cleanups**. Built for engineering teams that require perfect 60fps performance and exact SSR hydration matching without the bloat of external dependencies.
+Provides a suite of 31 production-ready hooks that bypass standard React render cascades by leveraging **global singletons**, **RAF-batched state updates**, and **React 19 native ref cleanups**. Built for engineering teams that require perfect 60fps performance and exact SSR hydration matching without the bloat of external dependencies.
 
 ---
 
@@ -16,6 +16,27 @@ Provides a suite of 26+ production-ready hooks that bypass standard React render
 ```bash
 npm install use-web-kit
 ```
+
+### Audit Your Existing App in 1 Second
+
+Run the built-in CLI scanner to find O(N) observers, unbatched scroll/resize listeners, and SSR-unsafe `localStorage` reads in any React or Next.js codebase:
+
+```bash
+npx use-web-kit doctor
+```
+
+---
+
+## How It Compares
+
+| Capability | `use-web-kit` | `react-use` | `ahooks` | `@uidotdev/usehooks` |
+| --- | --- | --- | --- | --- |
+| **External Dependencies** | **0** | Multiple | Lodash + others | **0** |
+| **O(1) Global Observer Singletons** | **Yes** (1 observer for 1,000+ nodes) | No (`O(N)`) | No (`O(N)`) | No (`O(N)`) |
+| **React 19 Ref Callback Cleanup** | **Yes** | No (`useEffect`) | No (`useEffect`) | No (`useEffect`) |
+| **RAF-Batched DOM Updates** | **Yes** | Partial | No | No |
+| **Strict SSR (`useSyncExternalStore`)** | **Yes** | Partial | Partial | Partial |
+| **Built-in Codebase Doctor CLI** | **Yes** (`npx use-web-kit doctor`) | No | No | No |
 
 ---
 
@@ -29,7 +50,7 @@ Traditional React hook libraries often introduce significant overhead by instant
 
 ---
 
-## 5 Engines, 26+ Hooks
+## 5 Engines, 31 Hooks
 
 The toolkit is divided into five architectural domains:
 

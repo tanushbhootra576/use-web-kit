@@ -1,5 +1,5 @@
 import { renderHook, act } from "@testing-library/react";
-import { useNetworkStatus } from "../useNetworkStatus";
+import { useNetworkStatus } from "../../src/bom/useNetworkStatus";
 
 function setNavigatorOnline(value: boolean) {
   Object.defineProperty(navigator, "onLine", {
