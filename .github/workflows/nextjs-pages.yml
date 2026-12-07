@@ -37,6 +37,7 @@ jobs:
         env:
           # Next.js telemetry disable
           NEXT_TELEMETRY_DISABLED: 1
+          GITHUB_PAGES: "true"
         run: npx next build
 
       - name: Upload artifact

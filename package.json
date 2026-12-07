@@ -16,6 +16,56 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.cjs"
       }
+    },
+    "./bom": {
+      "import": {
+        "types": "./dist/bom.d.mts",
+        "default": "./dist/bom.mjs"
+      },
+      "require": {
+        "types": "./dist/bom.d.ts",
+        "default": "./dist/bom.cjs"
+      }
+    },
+    "./dom": {
+      "import": {
+        "types": "./dist/dom.d.mts",
+        "default": "./dist/dom.mjs"
+      },
+      "require": {
+        "types": "./dist/dom.d.ts",
+        "default": "./dist/dom.cjs"
+      }
+    },
+    "./concurrency": {
+      "import": {
+        "types": "./dist/concurrency.d.mts",
+        "default": "./dist/concurrency.mjs"
+      },
+      "require": {
+        "types": "./dist/concurrency.d.ts",
+        "default": "./dist/concurrency.cjs"
+      }
+    },
+    "./state": {
+      "import": {
+        "types": "./dist/state.d.mts",
+        "default": "./dist/state.mjs"
+      },
+      "require": {
+        "types": "./dist/state.d.ts",
+        "default": "./dist/state.cjs"
+      }
+    },
+    "./pipelines": {
+      "import": {
+        "types": "./dist/pipelines.d.mts",
+        "default": "./dist/pipelines.mjs"
+      },
+      "require": {
+        "types": "./dist/pipelines.d.ts",
+        "default": "./dist/pipelines.cjs"
+      }
     }
   },
   "bin": {
@@ -26,12 +76,14 @@
     "bin",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "build": "tsup",
     "test": "jest --env=jsdom",
     "test:watch": "jest --watch",
+    "test:coverage": "jest --env=jsdom --coverage",
     "lint": "tsc --noEmit",
     "prepublishOnly": "npm run build",
     "release": "npm test && npm run build && npm version patch && npm publish"

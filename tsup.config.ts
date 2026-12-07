@@ -1,7 +1,14 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-    entry: ['src/index.ts'],
+    entry: {
+        index: 'src/index.ts',
+        bom: 'src/bom/index.ts',
+        dom: 'src/dom/index.ts',
+        concurrency: 'src/concurrency/index.ts',
+        state: 'src/state/index.ts',
+        pipelines: 'src/pipelines/index.ts',
+    },
     format: ['esm', 'cjs'],
     dts: true,
     sourcemap: true,

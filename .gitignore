@@ -26,6 +26,7 @@ coverage/
 
 # IDE files
 .vscode/
+.vs/
 .idea/
 *.suo
 *.ntvs*
@@ -41,12 +42,9 @@ Thumbs.db
 Icon
 
 # Misc
-<<<<<<< HEAD
 .env.development.local
 .env.test.local
 .env.production.local
-=======
->>>>>>> cad53af05773fcc07c4594153dc696afa10f531f
 
 # npm/Yarn/pnpm/Bun
 yarn.lock
@@ -61,15 +59,7 @@ bun.lockb
 # Ignore local config
 local.settings.json
 
-<<<<<<< HEAD
 # Ignore generated skills folder
 skills/
-=======
-# Ignore Jest cache
-.jest/
-
-# Ignore tsup cache
-.tsup/
 temp_interactive_push.bat
->>>>>>> cad53af05773fcc07c4594153dc696afa10f531f
 .vercel
