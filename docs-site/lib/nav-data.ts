@@ -48,6 +48,7 @@ export const NAV_GROUPS: NavGroup[] = [
 export const TOP_NAV_LINKS: NavItem[] = [
   { label: "Docs", href: "/docs" },
   { label: "API", href: "/docs/api" },
+  { label: "Stress Lab", href: "/docs/playground" },
   { label: "Architecture", href: "/architecture" },
 ];
 
