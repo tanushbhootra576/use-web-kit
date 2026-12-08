@@ -46,7 +46,7 @@ export default function TableOfContents() {
         <div>
           <div className="flex items-center gap-2 mb-5">
             <div className="w-1 h-1 bg-accent/40" />
-            <span className="mono-label !text-[9px] text-zinc-500">On This Page</span>
+            <span className="mono-label text-xs text-zinc-500">On This Page</span>
           </div>
           <nav className="flex flex-col gap-1">
             {headings.map((heading, i) => (

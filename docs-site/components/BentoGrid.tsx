@@ -53,9 +53,9 @@ function ObserverDemo() {
         ))}
       </div>
       <div className="flex items-center gap-2">
-        <div className="text-[9px] font-mono text-accent uppercase tracking-widest">1 observer</div>
+        <div className="text-[11px] font-mono text-accent uppercase tracking-widest">1 observer</div>
         <div className="h-px flex-1 bg-white/[0.04]" />
-        <div className="text-[9px] font-mono text-zinc-600 uppercase tracking-widest">{items} elements</div>
+        <div className="text-[11px] font-mono text-zinc-600 uppercase tracking-widest">{items} elements</div>
       </div>
     </div>
   );
@@ -73,8 +73,8 @@ function StorageDemo() {
       {bars.map((bar, i) => (
         <div key={bar.label} className="flex flex-col gap-1">
           <div className="flex justify-between items-center">
-            <span className="font-mono text-[9px] text-zinc-600">{bar.label}</span>
-            <span className="font-mono text-[9px] text-zinc-600">{bar.size}%</span>
+            <span className="font-mono text-[11px] text-zinc-600">{bar.label}</span>
+            <span className="font-mono text-[11px] text-zinc-600">{bar.size}%</span>
           </div>
           <div className="h-1 bg-white/[0.04] rounded-full overflow-hidden">
             <motion.div
@@ -87,7 +87,7 @@ function StorageDemo() {
           </div>
         </div>
       ))}
-      <div className="text-[9px] font-mono text-zinc-700 mt-1 uppercase tracking-widest">
+      <div className="text-[11px] font-mono text-zinc-700 mt-1 uppercase tracking-widest">
         Off-main-thread · OPFS
       </div>
     </div>
@@ -112,7 +112,7 @@ function PipelineDemo() {
               animate={{ backgroundColor: ["transparent", "rgba(91,227,12,0.8)", "transparent"] }}
               transition={{ duration: 2.5, delay: i * 0.4, repeat: Infinity }}
             />
-            <span className="font-mono text-[8px] text-zinc-600 truncate text-center w-full px-1">
+            <span className="font-mono text-[10px] text-zinc-600 truncate text-center w-full px-1">
               {stage}
             </span>
           </motion.div>
@@ -158,7 +158,7 @@ function NetworkDemo() {
           />
         ))}
       </div>
-      <div className="text-[9px] font-mono text-zinc-700 uppercase tracking-widest">
+      <div className="text-[11px] font-mono text-zinc-700 uppercase tracking-widest">
         useNetworkStatus · isOnline: true
       </div>
     </div>
@@ -185,7 +185,7 @@ export default function BentoGrid() {
           <div className="relative z-10 flex flex-col h-full gap-8">
             <div>
               <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-white/[0.06] bg-white/[0.02] mb-6">
-                <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest">concurrency</span>
+                <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest">concurrency</span>
               </div>
               <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-3">
                 useChunkedTask
@@ -197,7 +197,7 @@ export default function BentoGrid() {
             </div>
 
             <div className="mt-auto">
-              <div className="text-[9px] font-mono text-zinc-700 uppercase tracking-widest mb-4">
+              <div className="text-[11px] font-mono text-zinc-700 uppercase tracking-widest mb-4">
                 Live · Processing chunks
               </div>
               <ChunkedDemo />
@@ -220,7 +220,7 @@ export default function BentoGrid() {
         >
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-white/[0.06] bg-white/[0.02] mb-5">
-              <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest">dom</span>
+              <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest">dom</span>
             </div>
             <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
               useSmartIntersection
@@ -242,7 +242,7 @@ export default function BentoGrid() {
         >
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-white/[0.06] bg-white/[0.02] mb-5">
-              <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest">bom</span>
+              <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest">bom</span>
             </div>
             <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
               useNetworkStatus
@@ -264,7 +264,7 @@ export default function BentoGrid() {
         >
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-white/[0.06] bg-white/[0.02] mb-5">
-              <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest">pipelines</span>
+              <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest">pipelines</span>
             </div>
             <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
               useOPFSFile
@@ -286,7 +286,7 @@ export default function BentoGrid() {
         >
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 border border-white/[0.06] bg-white/[0.02] mb-5">
-              <span className="font-mono text-[9px] text-zinc-500 uppercase tracking-widest">state</span>
+              <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-widest">state</span>
             </div>
             <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
               useActionPipeline

@@ -19,7 +19,7 @@ export default function PerformancePage() {
         <h1 className="text-5xl lg:text-6xl font-black text-white mb-8 tracking-[-0.04em] leading-[0.9] relative z-10">
           Performance Architecture
         </h1>
-        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-light max-w-3xl relative z-10">
+        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-normal max-w-3xl relative z-10">
           How <span className="font-mono text-zinc-300">use-web-kit</span> achieves O(1) observer overhead, zero render cascades, and perfectly fluid 60fps animations in React 19.
         </p>
       </div>
@@ -38,11 +38,11 @@ export default function PerformancePage() {
             The Singleton Pattern
           </h2>
           <div className="glass-card-premium rounded-2xl p-8 mb-8">
-            <p className="text-zinc-400 leading-relaxed font-light text-lg">
+            <p className="text-zinc-400 leading-relaxed font-normal text-lg">
               Instead of creating one <code className="text-white">IntersectionObserver</code> or <code className="text-white">MutationObserver</code> per component (which scales linearly with O(n) memory complexity), we register all elements to a single, module-level global observer.
             </p>
           </div>
-          <p className="text-zinc-400 leading-relaxed font-light">
+          <p className="text-zinc-400 leading-relaxed font-normal">
             When a component unmounts, it simply removes its reference from the global Map. If the Map becomes empty, the global observer disconnects itself. This drops the memory footprint to near-zero, regardless of whether you are observing 10 or 10,000 elements.
           </p>
         </section>
@@ -55,7 +55,7 @@ export default function PerformancePage() {
           <h2 className="text-2xl lg:text-3xl font-bold text-white tracking-tight mb-8">
             RAF Batching
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             Scroll events and observer callbacks can fire up to 120 times a second on modern displays. If each event triggers a React state update, the main thread will quickly block.
           </p>
           <div className="terminal-box bg-[#0a0a0a] rounded-2xl p-6 border border-blue-500/20">
@@ -88,7 +88,7 @@ export default function PerformancePage() {
           <h2 className="text-2xl lg:text-3xl font-bold text-white tracking-tight mb-8">
             React 19 Ref Cleanups
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             The new React 19 ref cleanup pattern completely eliminates the need for <code className="text-white">useEffect</code> when observing DOM nodes. 
           </p>
           <div className="glass-card rounded-2xl p-8 border border-[#a3ff12]/20 relative overflow-hidden">
@@ -107,7 +107,7 @@ export default function PerformancePage() {
           <h2 className="text-2xl lg:text-3xl font-bold text-white tracking-tight mb-8">
             The Worker Pool Threading Model
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             <code className="text-white">useWorkerPool</code> abstracts the complexity of Web Workers. Instead of spawning a new worker for every task (which is incredibly slow), it instantiates a fixed pool of workers based on the hardware concurrency of the user's device.
           </p>
           <ul className="space-y-4 font-mono text-sm">

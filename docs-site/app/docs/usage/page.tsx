@@ -17,7 +17,7 @@ export default function UsagePage() {
         <h1 className="text-5xl lg:text-6xl font-black text-white mb-8 tracking-[-0.04em] leading-[0.9]">
           Usage Patterns
         </h1>
-        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-light max-w-3xl">
+        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-normal max-w-3xl">
           Learn how to compose hooks, integrate with Next.js App Router, ensure type safety, and test your components efficiently.
         </p>
       </div>
@@ -34,14 +34,14 @@ export default function UsagePage() {
           </h2>
           <div className="glass-card rounded-2xl p-8 mb-8 border border-[#a3ff12]/10">
             <h3 className="text-lg font-bold text-white mb-4">The "use client" Directive</h3>
-            <p className="text-zinc-400 leading-relaxed font-light mb-6">
+            <p className="text-zinc-400 leading-relaxed font-normal mb-6">
               All hooks in <code className="text-white">use-web-kit</code> that interact with browser APIs (DOM, BOM, Storage) require the <code className="text-[#a3ff12]">'use client'</code> directive at the top of your component file when using Next.js App Router.
             </p>
           </div>
           
           <div className="glass-card-premium rounded-2xl p-8">
             <h3 className="text-lg font-bold text-white mb-4">Hydration Guarantees</h3>
-            <p className="text-zinc-400 leading-relaxed font-light">
+            <p className="text-zinc-400 leading-relaxed font-normal">
               Hooks like <code className="text-white">useDebouncedStorage</code> and <code className="text-white">useNetworkStatus</code> are built natively with <code className="text-[#a3ff12]">useSyncExternalStore</code>. This guarantees perfect hydration matching between the server HTML and client hydration. You do not need to manually check <code className="text-zinc-500">typeof window !== 'undefined'</code>.
             </p>
           </div>
@@ -52,7 +52,7 @@ export default function UsagePage() {
           <h2 className="text-2xl font-bold text-white tracking-tight mb-8">
             Hook Composition
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             Hooks are designed to be composable. For example, you can combine <code className="text-white">useSmartIntersection</code> with <code className="text-white">useWorkerPool</code> to only process data off-thread when a component becomes visible.
           </p>
           <div className="terminal-box bg-[#0a0a0a] rounded-2xl p-6 border border-white/10">
@@ -75,7 +75,7 @@ export default function UsagePage() {
           <h2 className="text-2xl font-bold text-white tracking-tight mb-8">
             TypeScript Integration
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             Every hook exports comprehensive TypeScript definitions. Use Generics to enforce strict typing on hooks like <code className="text-white">useStorage</code> and <code className="text-white">useWorkerPool</code>.
           </p>
           <div className="terminal-box bg-[#0a0a0a] rounded-2xl p-6 border border-blue-500/20">
@@ -99,7 +99,7 @@ export default function UsagePage() {
           <h2 className="text-2xl font-bold text-white tracking-tight mb-8">
             Testing Components
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             When testing components that use browser-specific hooks (like <code className="text-white">IntersectionObserver</code> or <code className="text-white">BroadcastChannel</code>) in JSDOM environments (e.g., Jest or Vitest), you must mock these APIs globally.
           </p>
           <div className="glass-card rounded-2xl p-8 border border-white/10">

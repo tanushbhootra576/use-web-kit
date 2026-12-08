@@ -17,7 +17,7 @@ export default function MigrationPage() {
         <h1 className="text-5xl lg:text-6xl font-black text-white mb-8 tracking-[-0.04em] leading-[0.9]">
           Migration Guide
         </h1>
-        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-light max-w-3xl">
+        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-normal max-w-3xl">
           Transitioning from vanilla React hooks or other libraries. Adopting <span className="font-mono text-zinc-300">use-web-kit</span> is designed to be incremental and non-breaking.
         </p>
       </div>
@@ -31,7 +31,7 @@ export default function MigrationPage() {
           <h2 className="text-2xl font-bold text-white tracking-tight mb-8">
             Migrating Intersection Observers
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             Standard React patterns often create a new <code className="text-white">IntersectionObserver</code> instance per component, leading to severe memory overhead on long lists. <code className="text-white">useSmartIntersection</code> resolves this via a global singleton.
           </p>
           
@@ -74,7 +74,7 @@ export default function MigrationPage() {
           <h2 className="text-2xl font-bold text-white tracking-tight mb-8">
             Migrating Local Storage
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             Vanilla storage hooks often suffer from hydration mismatches in Next.js and lack cross-tab synchronization. <code className="text-white">useDebouncedStorage</code> fixes both issues out-of-the-box using <code className="text-white">useSyncExternalStore</code>.
           </p>
           
@@ -118,7 +118,7 @@ export default function MigrationPage() {
           <h2 className="text-2xl font-bold text-white tracking-tight mb-8">
             Global State / Context Alternatives
           </h2>
-          <p className="text-zinc-400 leading-relaxed font-light mb-8">
+          <p className="text-zinc-400 leading-relaxed font-normal mb-8">
             For simple cross-tab or cross-component state, avoid heavy Context providers that trigger deep render cascades. Use <code className="text-white">useBroadcastState</code> for isolated, O(1) state sharing.
           </p>
 

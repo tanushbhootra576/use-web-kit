@@ -20,7 +20,7 @@ interface SidebarGroup {
   links: SidebarLink[];
 }
 
-const hookDomains = ["DOM", "Concurrency", "State", "Pipelines", "BOM"];
+const hookDomains = ["DOM", "Concurrency", "State", "Pipelines", "BOM", "AI", "Experimental"];
 
 const dynamicHookGroups: SidebarGroup[] = hookDomains.map(domain => {
   const hooks = HOOKS_DATA.filter(h => h.domain === domain).sort((a, b) => a.name.localeCompare(b.name));
@@ -79,11 +79,11 @@ export default function Sidebar() {
             >
               <div className="flex items-center gap-2">
                 <div className="w-1 h-1 rounded-full bg-accent/40 group-hover:bg-accent transition-colors" />
-                <span className="mono-label !text-[9px] text-zinc-500 group-hover:text-zinc-300 transition-colors">
+                <span className="mono-label text-zinc-300 group-hover:text-white transition-colors">
                   {group.section}
                 </span>
                 {group.count && (
-                  <span className="text-[9px] font-mono text-zinc-700 tabular-nums">{group.count}</span>
+                  <span className="text-[11px] font-mono text-zinc-500 tabular-nums">{group.count}</span>
                 )}
               </div>
               <ChevronDown
@@ -130,10 +130,10 @@ export default function Sidebar() {
                         <span className="flex items-center gap-2">
                           {link.name}
                           {link.badge === 'rec' && (
-                            <span className="text-[8px] font-mono uppercase tracking-wider text-accent/60 bg-accent/[0.08] px-1.5 py-0.5 border border-accent/10 rounded-sm">rec</span>
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-accent/60 bg-accent/[0.08] px-1.5 py-0.5 border border-accent/10 rounded-sm">rec</span>
                           )}
                           {link.badge === 'new' && (
-                            <span className="text-[8px] font-mono uppercase tracking-wider text-green-400/80 bg-green-500/[0.08] px-1.5 py-0.5 border border-green-500/20 rounded-sm">new</span>
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-green-400/80 bg-green-500/[0.08] px-1.5 py-0.5 border border-green-500/20 rounded-sm">new</span>
                           )}
                         </span>
                       </Link>

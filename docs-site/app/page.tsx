@@ -13,7 +13,7 @@ import GithubStarButton from '@/components/GithubStarButton';
 import LiveStressTest from '@/components/LiveStressTest';
 
 const STATS = [
-  { value: "31", label: "Production Hooks", sub: "Across 5 domains" },
+  { value: "36", label: "Production Hooks", sub: "Across 7 domains" },
   { value: "0",  label: "Dependencies",     sub: "Native APIs only" },
   { value: "<3KB", label: "Bundle Size",    sub: "Tree-shaken ESM" },
   { value: "100%", label: "TypeScript",     sub: "Full inference" },
@@ -45,10 +45,10 @@ export default function LandingPage() {
               <div className="text-3xl lg:text-4xl font-bold text-white tracking-tighter mb-1.5 font-mono">
                 {stat.value}
               </div>
-              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-400 mb-0.5">
+              <div className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300 mb-0.5">
                 {stat.label}
               </div>
-              <div className="text-[10px] text-zinc-700">{stat.sub}</div>
+              <div className="text-xs text-zinc-400">{stat.sub}</div>
               <div className="mt-4 h-px w-6 bg-white/10 group-hover:w-full group-hover:bg-accent/30 transition-all duration-500" />
             </motion.div>
           ))}
@@ -69,10 +69,10 @@ export default function LandingPage() {
             <span className="section-label mb-5 block">01 — The Problem</span>
             <h2 className="text-5xl md:text-7xl display-heading leading-none">
               React is fast.<br />
-              <span className="text-zinc-700 italic font-light">Your code isn&apos;t.</span>
+              <span className="text-zinc-400 italic font-normal">Your code isn&apos;t.</span>
             </h2>
           </div>
-          <p className="text-zinc-500 text-base leading-relaxed max-w-xs lg:text-right pb-1">
+          <p className="text-zinc-300 text-base leading-relaxed max-w-sm lg:text-right pb-1">
             Three patterns that silently kill every production React app at scale.
           </p>
         </motion.div>
@@ -112,7 +112,7 @@ export default function LandingPage() {
             >
               {/* Index */}
               <div className="col-span-1 hidden md:flex items-start pt-1">
-                <span className="font-mono text-[10px] text-zinc-700 tracking-widest">{row.index}</span>
+                <span className="font-mono text-xs text-zinc-500 tracking-widest">{row.index}</span>
               </div>
 
               {/* Pattern name */}
@@ -124,7 +124,7 @@ export default function LandingPage() {
 
               {/* Description */}
               <div className="col-span-12 md:col-span-4">
-                <p className="text-zinc-600 text-sm leading-relaxed">
+                <p className="text-zinc-300 text-sm leading-relaxed">
                   {row.description}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export default function LandingPage() {
                   <div className="font-mono text-2xl font-bold text-red-500/70 tracking-tight tabular-nums">
                     {row.before.value}
                   </div>
-                  <div className="text-[9px] uppercase tracking-[0.15em] text-zinc-700 mt-0.5">
+                  <div className="text-[11px] uppercase tracking-[0.15em] text-zinc-400 mt-0.5">
                     {row.before.label}
                   </div>
                 </div>
@@ -146,7 +146,7 @@ export default function LandingPage() {
                   <div className="font-mono text-2xl font-bold text-accent tracking-tight tabular-nums">
                     {row.after.value}
                   </div>
-                  <div className="text-[9px] uppercase tracking-[0.15em] text-zinc-700 mt-0.5">
+                  <div className="text-[11px] uppercase tracking-[0.15em] text-zinc-400 mt-0.5">
                     {row.after.label}
                   </div>
                 </div>
@@ -189,9 +189,9 @@ export default function LandingPage() {
             <span className="section-label mb-6 block">03 — Ship It</span>
             <h2 className="text-4xl md:text-6xl display-heading mb-8">
               One command.<br />
-              <span className="text-zinc-700 italic font-light">Everything included.</span>
+              <span className="text-zinc-400 italic font-normal">Everything included.</span>
             </h2>
-            <p className="text-zinc-500 text-lg leading-relaxed mb-10 max-w-md">
+            <p className="text-zinc-300 text-lg leading-relaxed mb-10 max-w-md">
               Full TypeScript inference, tree-shaken ESM, zero peer dependencies.
               Works with Next.js 15, Vite, or any React 19 project.
             </p>
@@ -240,7 +240,7 @@ export default function LandingPage() {
             <span className="section-label mb-10 block tracking-[0.4em]">System.initialize()</span>
             <h2 className="text-5xl md:text-[88px] display-heading mb-14 leading-none">
               Start building <br />
-              <span className="text-zinc-800 italic font-light">at the edge.</span>
+              <span className="text-zinc-400 italic font-normal">at the edge.</span>
             </h2>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link

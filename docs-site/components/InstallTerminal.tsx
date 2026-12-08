@@ -57,7 +57,7 @@ export default function InstallTerminal() {
         <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.02] border-b border-white/[0.05]">
           <div className="flex items-center gap-2.5">
             <Terminal size={12} className="text-zinc-700" />
-            <span className="meta-text !text-[8px] text-zinc-600">Terminal</span>
+            <span className="meta-text text-[11px] text-zinc-600">Terminal</span>
           </div>
           <div className="flex gap-1.5">
             <div className="w-1.5 h-1.5 border border-white/10" />

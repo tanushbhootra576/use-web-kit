@@ -28,14 +28,14 @@ export default function Footer() {
                 <div className="w-1.5 h-1.5 rounded-full bg-accent pulse-subtle" />
                 <span className="font-mono text-[10px] text-accent/80 tracking-wide">STABLE</span>
               </div>
-              <span className="meta-text text-zinc-700">v1.0.4</span>
+              <span className="meta-text text-zinc-400">v1.2.0</span>
             </div>
           </div>
 
           {/* Link Columns */}
           {FOOTER_LINKS.map((group) => (
             <div key={group.title}>
-              <h4 className="mono-label text-zinc-500 mb-5 !text-[9px]">{group.title}</h4>
+              <h4 className="mono-label text-zinc-500 mb-5 text-xs">{group.title}</h4>
               <ul className="flex flex-col gap-2.5">
                 {group.links.map((link) => (
                   <li key={link.href}>
@@ -90,7 +90,7 @@ export default function Footer() {
             </a>
             <div className="flex items-center gap-2">
               <div className="w-1 h-1 rounded-full bg-accent/40" />
-              <span className="text-zinc-700 text-[11px] font-mono">All systems operational</span>
+              <span className="text-zinc-400 text-xs font-mono">All systems operational</span>
             </div>
           </div>
         </div>

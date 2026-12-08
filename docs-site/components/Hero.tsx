@@ -25,16 +25,16 @@ export default function Hero() {
               <div className="flex items-center gap-3 mb-8">
                 <div className="px-3 py-1 border border-accent/20 bg-accent/5 flex items-center gap-2">
                   <div className="w-1.5 h-1.5 rounded-full bg-accent pulse-subtle" />
-                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] font-semibold text-accent">Runtime Active</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] font-semibold text-accent">Runtime Active</span>
                 </div>
-                <span className="meta-text text-zinc-700">Build 2026.05</span>
+                <span className="meta-text text-zinc-400">v1.2.0 — Stable</span>
               </div>
 
-              <h1 className="text-5xl md:text-7xl lg:text-[80px] display-heading mb-8 leading-tight tracking-tighter">
+              <h1 className="text-5xl md:text-7xl lg:text-[78px] display-heading mb-8 leading-[1.02] tracking-tight">
                 Orchestrate<br />The Runtime.
               </h1>
 
-              <p className="text-zinc-500 text-lg md:text-xl font-normal leading-relaxed max-w-xl mb-6">
+              <p className="text-zinc-300 text-lg md:text-xl font-normal leading-relaxed max-w-2xl mb-6">
                 Infrastructure-grade React hooks for low-latency orchestration.
                 Built for frame-perfect performance and O(1) memory overhead
                 using the browser&apos;s native capabilities.
@@ -69,10 +69,10 @@ export default function Hero() {
                   { icon: Zap, label: "Bundle", value: "<3KB" }
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 py-3 border-t border-white/[0.05] group cursor-default">
-                    <item.icon size={13} className="text-zinc-700 group-hover:text-accent transition-colors" />
-                    <div className="flex flex-col -space-y-0.5">
-                      <span className="font-mono text-[10px] text-white/80 font-medium">{item.value}</span>
-                      <span className="meta-text !text-[8px] text-zinc-700">{item.label}</span>
+                    <item.icon size={15} className="text-zinc-400 group-hover:text-accent transition-colors" />
+                    <div className="flex flex-col">
+                      <span className="font-mono text-xs text-white font-semibold">{item.value}</span>
+                      <span className="meta-text text-zinc-400">{item.label}</span>
                     </div>
                   </div>
                 ))}
@@ -89,10 +89,10 @@ export default function Hero() {
               className="relative z-20 w-full h-[550px]"
             >
               {/* KineticType floats bare — no card, no background */}
-              <KineticType 
-                shape="torusKnot" 
-                word="USE-WEB-KIT " 
-                color="#5BE30C" 
+              <KineticType
+                shape="torusKnot"
+                word="USE-WEB-KIT "
+                color="#5BE30C"
                 fill="transparent"
                 density={10}
                 distort={8}

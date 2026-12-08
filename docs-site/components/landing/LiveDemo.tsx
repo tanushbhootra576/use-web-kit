@@ -91,7 +91,7 @@ export default function LiveDemo() {
             <br />
             <span className="text-zinc-800 italic">Sync everywhere.</span>
           </h2>
-          <p className="text-zinc-500 text-lg md:text-xl leading-relaxed font-light">
+          <p className="text-zinc-500 text-lg md:text-xl leading-relaxed font-normal">
             Zero-latency state synchronization via the BroadcastChannel API.
             The <code className="text-cyan-400 font-bold">useBroadcastState</code> hook keeps all browser tabs perfectly in sync — with <span className="text-white italic">zero backend overhead</span>.
           </p>

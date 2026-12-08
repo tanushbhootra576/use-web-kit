@@ -61,7 +61,7 @@ export default function ContributingPage() {
 
         {/* Steps */}
         <section className="mb-20">
-          <h2 className="mono-label !text-[9px] text-zinc-500 mb-8">Quick Start</h2>
+          <h2 className="mono-label text-xs text-zinc-500 mb-8">Quick Start</h2>
           <div className="space-y-4">
             {steps.map((step) => (
               <div key={step.num} className="border border-white/[0.05] bg-white/[0.01] p-6 hover:border-white/[0.08] transition-colors group">
@@ -84,7 +84,7 @@ export default function ContributingPage() {
 
         {/* Rules */}
         <section>
-          <h2 className="mono-label !text-[9px] text-zinc-500 mb-8">Hook Requirements</h2>
+          <h2 className="mono-label text-xs text-zinc-500 mb-8">Hook Requirements</h2>
           <div className="border border-white/[0.05] bg-white/[0.01] p-6 lg:p-8">
             <div className="space-y-4">
               {rules.map((rule, i) => (

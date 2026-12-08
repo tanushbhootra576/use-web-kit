@@ -21,7 +21,7 @@ export default function SecurityPage() {
       lastUpdated="May 2026"
     >
       <section className="not-prose mb-16">
-        <h2 className="mono-label !text-[9px] text-zinc-500 mb-8">Security Architecture</h2>
+        <h2 className="mono-label text-xs text-zinc-500 mb-8">Security Architecture</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {securityPrinciples.map((p, i) => (
             <div key={i} className="border border-white/[0.05] bg-white/[0.01] p-6 hover:border-white/[0.08] transition-colors">
@@ -56,8 +56,8 @@ export default function SecurityPage() {
         <table className="w-full text-left">
           <thead>
             <tr className="border-b border-white/[0.05]">
-              <th className="pb-3 meta-text !text-[9px] text-zinc-500">Version</th>
-              <th className="pb-3 meta-text !text-[9px] text-zinc-500">Status</th>
+              <th className="pb-3 meta-text text-xs text-zinc-500">Version</th>
+              <th className="pb-3 meta-text text-xs text-zinc-500">Status</th>
             </tr>
           </thead>
           <tbody className="text-sm">

@@ -112,7 +112,7 @@ export default function ApiReferencePage() {
                           {hook.name}
                         </span>
                         {hook.isNew && (
-                          <span className="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 uppercase tracking-widest">
+                          <span className="text-[11px] font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 uppercase tracking-widest">
                             New
                           </span>
                         )}

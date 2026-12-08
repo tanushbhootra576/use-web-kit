@@ -111,7 +111,7 @@ export default function ExamplesPage() {
         <h1 className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight">
           Examples
         </h1>
-        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-light max-w-2xl">
+        <p className="text-zinc-400 text-lg md:text-xl leading-relaxed font-normal max-w-2xl">
           Real-world architectural patterns combining <span className="font-mono text-white">use-web-kit</span> hooks to solve common frontend engineering challenges.
         </p>
       </header>
@@ -144,7 +144,7 @@ export default function ExamplesPage() {
                 <h2 className="text-2xl font-bold text-white tracking-tight mb-4 group-hover:text-cyan-400 transition-colors m-0">
                   {ex.title}
                 </h2>
-                <p className="text-zinc-400 text-base leading-relaxed font-light mt-4">
+                <p className="text-zinc-400 text-base leading-relaxed font-normal mt-4">
                   {ex.description}
                 </p>
               </div>

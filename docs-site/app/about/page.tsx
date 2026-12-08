@@ -98,7 +98,7 @@ export default function AboutPage() {
           <div className="border border-white/[0.05] bg-white/[0.01] p-8 lg:p-12 relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-accent/20 via-transparent to-transparent" />
             <div className="section-label mb-5">Key Advantage</div>
-            <blockquote className="text-xl md:text-2xl text-zinc-300 leading-relaxed font-light italic max-w-3xl">
+            <blockquote className="text-xl md:text-2xl text-zinc-300 leading-relaxed font-normal italic max-w-3xl">
               &ldquo;By utilizing global singletons for observers, we reduce
               the cost of DOM observation from O(n) components to O(1) per
               application.&rdquo;

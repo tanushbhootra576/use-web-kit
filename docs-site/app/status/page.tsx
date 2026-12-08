@@ -41,7 +41,7 @@ export default function StatusPage() {
 
       {/* Individual Systems */}
       <div className="not-prose mb-12">
-        <h2 className="mono-label !text-[9px] text-zinc-500 mb-6">Service Status</h2>
+        <h2 className="mono-label text-xs text-zinc-500 mb-6">Service Status</h2>
         <div className="border border-white/[0.05] divide-y divide-white/[0.04]">
           {systems.map((system) => {
             const colors = statusColors[system.status];
@@ -65,7 +65,7 @@ export default function StatusPage() {
 
       {/* Uptime Chart */}
       <div className="not-prose mb-12">
-        <h2 className="mono-label !text-[9px] text-zinc-500 mb-6">30-Day Uptime</h2>
+        <h2 className="mono-label text-xs text-zinc-500 mb-6">30-Day Uptime</h2>
         <div className="border border-white/[0.05] bg-white/[0.01] p-6">
           <div className="flex gap-[2px] items-end h-16">
             {Array.from({ length: 30 }).map((_, i) => (
@@ -80,8 +80,8 @@ export default function StatusPage() {
             ))}
           </div>
           <div className="flex justify-between mt-3">
-            <span className="meta-text !text-[8px] text-zinc-700">30 days ago</span>
-            <span className="meta-text !text-[8px] text-zinc-700">Today</span>
+            <span className="meta-text text-[11px] text-zinc-700">30 days ago</span>
+            <span className="meta-text text-[11px] text-zinc-700">Today</span>
           </div>
         </div>
       </div>

@@ -17,7 +17,7 @@ export default function CodeBlock({ code, filename, language = 'tsx' }: { code: 
     <div className="overflow-hidden border border-white/[0.06] rounded-md bg-[#08080b] my-4 font-mono text-sm shadow-sm group">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.02] border-b border-white/[0.05]">
-        <span className="meta-text !text-[9px] text-zinc-500 uppercase tracking-wider">
+        <span className="meta-text text-xs text-zinc-500 uppercase tracking-wider">
           {filename || language}
         </span>
         <button

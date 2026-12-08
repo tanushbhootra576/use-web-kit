@@ -17,12 +17,13 @@
 
 @layer base {
   html, body {
-    @apply bg-background text-zinc-400 font-sans antialiased;
+    @apply bg-background text-zinc-300 font-sans antialiased;
     font-size: 16px;
-    line-height: 1.65;
+    font-weight: 450;
+    line-height: 1.7;
     overflow-x: hidden;
     height: 100%;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
     font-feature-settings: 'ss01' on, 'ss02' on, 'cv01' on;
   }
 
@@ -45,23 +46,23 @@
 @layer utilities {
   /* ── Typography Scale ── */
   .section-label {
-    @apply font-mono text-[10px] uppercase tracking-[0.25em] font-semibold text-accent;
+    @apply font-mono text-xs uppercase tracking-[0.2em] font-semibold text-accent;
   }
 
   .mono-label {
-    @apply font-mono text-[10px] uppercase tracking-[0.2em] font-semibold;
+    @apply font-mono text-xs uppercase tracking-[0.16em] font-semibold;
   }
 
   .display-heading {
-    @apply text-white font-bold tracking-[-0.04em] leading-[0.92];
+    @apply text-white font-bold tracking-[-0.03em] leading-[1.02];
   }
 
   .body-text {
-    @apply text-zinc-400 font-normal leading-relaxed;
+    @apply text-zinc-300 font-normal leading-relaxed;
   }
 
   .meta-text {
-    @apply font-mono text-[10px] uppercase tracking-[0.15em] text-zinc-600;
+    @apply font-mono text-[11px] uppercase tracking-[0.12em] font-medium text-zinc-400;
   }
 
   /* ── Runtime Visual Patterns ── */
@@ -138,7 +139,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 .prose {
-  @apply max-w-none text-zinc-400 leading-relaxed font-normal;
+  @apply max-w-none text-zinc-300 text-base leading-relaxed font-normal;
 }
 
 .prose h1 {
@@ -183,7 +184,7 @@
   @apply bg-transparent p-0 text-zinc-300 text-[13px] border-none;
 }
 
-.prose a {
+.prose :where(a):not([class*="bg-"]):not([class*="border"]):not([class*="text-"]) {
   @apply text-accent no-underline hover:text-accent/80 transition-all font-medium border-b border-accent/10 hover:border-accent/40;
 }
 

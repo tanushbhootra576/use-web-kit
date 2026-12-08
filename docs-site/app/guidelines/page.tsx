@@ -32,7 +32,7 @@ export default function GuidelinesPage() {
       lastUpdated="May 2026"
     >
       <section className="not-prose mb-16">
-        <h2 className="mono-label !text-[9px] text-zinc-500 mb-8">Core Rules</h2>
+        <h2 className="mono-label text-xs text-zinc-500 mb-8">Core Rules</h2>
         <div className="space-y-4">
           {standards.map((s, i) => (
             <div key={i} className="border border-white/[0.05] bg-white/[0.01] p-6 group hover:border-white/[0.08] transition-colors">
@@ -51,7 +51,7 @@ export default function GuidelinesPage() {
       </section>
 
       <section className="not-prose">
-        <h2 className="mono-label !text-[9px] text-zinc-500 mb-8">Review Criteria</h2>
+        <h2 className="mono-label text-xs text-zinc-500 mb-8">Review Criteria</h2>
         <div className="border border-white/[0.05] bg-white/[0.01] p-6 lg:p-8">
           <div className="space-y-4">
             {reviewCriteria.map((item, i) => (

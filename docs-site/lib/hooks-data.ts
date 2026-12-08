@@ -20,7 +20,7 @@ export interface HookDoc {
   id: string;
   slug: string; // added for compatibility
   name: string;
-  domain: 'DOM' | 'Concurrency' | 'State' | 'Pipelines' | 'BOM';
+  domain: 'DOM' | 'Concurrency' | 'State' | 'Pipelines' | 'BOM' | 'AI' | 'Experimental';
   category: string; // added for compatibility
   description: string;
   signature: string;
@@ -942,6 +942,124 @@ return <HeavyWebGLCanvas />;`
     {
       "title": "Modal Scroll Lock",
       "code": "const lockRef = useLockBodyScroll();\nreturn <div ref={lockRef}>Modal Content</div>;"
+    }
+  ]
+},
+{
+  "id": "useWebMCP",
+  "name": "useWebMCP",
+  "domain": "AI",
+  "isNew": true,
+  "description": "Registers a React component as a WebMCP tool via document.modelContext with React 19 lifecycle cleanup and SSR-safe capability detection.",
+  "signature": "function useWebMCP<TArgs, TResult>(tool: WebMCPTool<TArgs, TResult>, options?: UseWebMCPOptions): UseWebMCPReturn",
+  "options": [
+    { "name": "tool", "type": "WebMCPTool<TArgs, TResult>", "description": "Tool name, description, JSON inputSchema, and execute handler." },
+    { "name": "options.enabled", "type": "boolean", "default": "true", "description": "Dynamically register or unregister the tool." }
+  ],
+  "returns": [
+    { "name": "isSupported", "type": "boolean", "description": "True when document.modelContext is available." },
+    { "name": "isRegistered", "type": "boolean", "description": "True while the tool is registered." },
+    { "name": "error", "type": "Error | null", "description": "Registration error if any." }
+  ],
+  "examples": [
+    {
+      "title": "Expose Component Action to Browser Agents",
+      "code": "import { useWebMCP } from \"use-web-kit/ai\";\n\nconst { isSupported, isRegistered } = useWebMCP({\n  name: \"filter_products\",\n  description: \"Filter catalog items by query\",\n  inputSchema: { type: \"object\", properties: { query: { type: \"string\" } } },\n  execute: async ({ query }) => setFilter(String(query)),\n});"
+    }
+  ]
+},
+{
+  "id": "useBrowserAI",
+  "name": "useBrowserAI",
+  "domain": "AI",
+  "isNew": true,
+  "description": "Runs Chrome's built-in on-device LanguageModel (Gemini Nano) with availability detection, download progress, streaming responses, and abort control.",
+  "signature": "function useBrowserAI(options?: UseBrowserAIOptions): UseBrowserAIReturn",
+  "options": [
+    { "name": "systemPrompt", "type": "string", "description": "Optional system prompt for the local model session." },
+    { "name": "temperature", "type": "number", "description": "Sampling temperature." },
+    { "name": "topK", "type": "number", "description": "Top-K sampling parameter." }
+  ],
+  "returns": [
+    { "name": "availability", "type": "BrowserAIAvailability", "description": "readily | downloadable | downloading | unavailable." },
+    { "name": "status", "type": "BrowserAIStatus", "description": "idle | loading | streaming | error." },
+    { "name": "text", "type": "string", "description": "Accumulated streamed output text." },
+    { "name": "promptStreaming", "type": "(input: string) => Promise<string>", "description": "Stream a prompt response locally." },
+    { "name": "abort", "type": "() => void", "description": "Abort the active inference stream." }
+  ],
+  "examples": [
+    {
+      "title": "On-Device Streaming Inference",
+      "code": "import { useBrowserAI } from \"use-web-kit/ai\";\n\nconst { availability, text, promptStreaming, status } = useBrowserAI({\n  systemPrompt: \"Summarize concisely.\",\n});\nawait promptStreaming(\"Explain O(1) observers.\");"
+    }
+  ]
+},
+{
+  "id": "useTabLeader",
+  "name": "useTabLeader",
+  "domain": "State",
+  "isNew": true,
+  "description": "Elects a single leader tab across open browser tabs using navigator.locks to prevent duplicate polling and background sync.",
+  "signature": "function useTabLeader(lockName: string, options?: UseTabLeaderOptions): UseTabLeaderReturn",
+  "options": [
+    { "name": "lockName", "type": "string", "description": "Unique lock identifier shared across tabs." },
+    { "name": "options.enabled", "type": "boolean", "default": "true", "description": "Enable or pause leadership election." }
+  ],
+  "returns": [
+    { "name": "isLeader", "type": "boolean", "description": "True when the current tab holds the Web Lock." },
+    { "name": "isSupported", "type": "boolean", "description": "True when navigator.locks is supported." },
+    { "name": "release", "type": "() => void", "description": "Manually step down as leader." }
+  ],
+  "examples": [
+    {
+      "title": "Single-Tab Polling Coordination",
+      "code": "import { useTabLeader } from \"use-web-kit/state\";\n\nconst { isLeader } = useTabLeader(\"notifications-poller\");\n// Only poll the API in the elected leader tab"
+    }
+  ]
+},
+{
+  "id": "useSpeculationRules",
+  "name": "useSpeculationRules",
+  "domain": "Experimental",
+  "isNew": true,
+  "description": "Dynamically injects and cleans up <script type=\"speculationrules\"> prefetch and prerender rules for instant 0ms navigations.",
+  "signature": "function useSpeculationRules(config: SpeculationRulesConfig, options?: UseSpeculationRulesOptions): UseSpeculationRulesReturn",
+  "options": [
+    { "name": "config", "type": "SpeculationRulesConfig", "description": "Prefetch and prerender URL/eagerness rules." },
+    { "name": "options.enabled", "type": "boolean", "default": "true", "description": "Toggle rule injection." }
+  ],
+  "returns": [
+    { "name": "isSupported", "type": "boolean", "description": "True when HTMLScriptElement.supports(\"speculationrules\") is true." },
+    { "name": "isActive", "type": "boolean", "description": "True while the rules script tag is mounted." }
+  ],
+  "examples": [
+    {
+      "title": "Prefetch High-Intent Routes",
+      "code": "import { useSpeculationRules } from \"use-web-kit/experimental\";\n\nconst { isSupported } = useSpeculationRules({\n  prefetch: [{ urls: [\"/docs/api\"], eagerness: \"moderate\" }],\n});"
+    }
+  ]
+},
+{
+  "id": "useLongAnimationFrames",
+  "name": "useLongAnimationFrames",
+  "domain": "Experimental",
+  "isNew": true,
+  "description": "Observes long-animation-frame entries via a PerformanceObserver singleton to detect main-thread jank and INP bottlenecks.",
+  "signature": "function useLongAnimationFrames(options?: UseLongAnimationFramesOptions): UseLongAnimationFramesReturn",
+  "options": [
+    { "name": "thresholdMs", "type": "number", "default": "50", "description": "Minimum frame duration in ms to record." },
+    { "name": "maxEntries", "type": "number", "default": "20", "description": "Maximum buffered LoAF entries." }
+  ],
+  "returns": [
+    { "name": "entries", "type": "LongAnimationFrameEntry[]", "description": "Recent long animation frames." },
+    { "name": "worstDuration", "type": "number", "description": "Longest observed frame duration in ms." },
+    { "name": "isSupported", "type": "boolean", "description": "True when long-animation-frame is supported." },
+    { "name": "clear", "type": "() => void", "description": "Clear recorded entries." }
+  ],
+  "examples": [
+    {
+      "title": "Monitor Main-Thread Jank",
+      "code": "import { useLongAnimationFrames } from \"use-web-kit/experimental\";\n\nconst { entries, worstDuration } = useLongAnimationFrames({ thresholdMs: 50 });"
     }
   ]
 }

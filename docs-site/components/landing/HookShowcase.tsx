@@ -163,7 +163,7 @@ function HookShowcaseCard({ hook, index }: { hook: HookDoc; index: number }) {
             {hook.name}
           </h3>
 
-          <p className="text-zinc-500 text-base leading-relaxed font-light mb-12 line-clamp-3 group-hover:text-zinc-400 transition-colors duration-500">
+          <p className="text-zinc-500 text-base leading-relaxed font-normal mb-12 line-clamp-3 group-hover:text-zinc-400 transition-colors duration-500">
             {hook.description}
           </p>
         </div>

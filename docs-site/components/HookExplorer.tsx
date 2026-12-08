@@ -21,7 +21,7 @@ export default function HookExplorer() {
           <div key={stat.label} className="bg-black p-8 group transition-colors hover:bg-white/[0.02]">
             <div className="flex items-center gap-3 mb-6">
               <stat.icon size={12} className="text-zinc-700 group-hover:text-accent transition-colors" />
-              <span className="mono-label !text-[8px] text-zinc-600 tracking-[0.3em]">{stat.label}</span>
+              <span className="mono-label text-[11px] text-zinc-600 tracking-[0.3em]">{stat.label}</span>
             </div>
             <div className="text-4xl font-bold text-white tracking-tighter">{stat.value}</div>
             <div className="mt-4 h-px w-8 bg-white/10 group-hover:w-full group-hover:bg-accent/40 transition-all" />
@@ -35,11 +35,11 @@ export default function HookExplorer() {
            <span className="mono-label text-accent mb-6 block">Library Manifest</span>
            <h2 className="text-4xl md:text-6xl font-bold text-white tracking-tighter leading-none">
              Engineered <br />
-             <span className="text-zinc-800 italic font-extralight">for Determinism.</span>
+             <span className="text-zinc-800 italic font-normal">for Determinism.</span>
            </h2>
         </div>
         <div className="lg:col-span-5">
-           <p className="text-zinc-500 text-lg font-light leading-relaxed">
+           <p className="text-zinc-500 text-lg font-normal leading-relaxed">
              A collection of low-level primitives designed to operate with minimal 
              interruption to the browser's main thread. Zero dependencies, 
              fully typed, and built for production runtimes.

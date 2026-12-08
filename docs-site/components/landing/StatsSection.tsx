@@ -64,7 +64,7 @@ export default function StatsSection() {
           </div>
           
           <div className="lg:pt-24 max-w-md">
-            <p className="text-zinc-500 text-lg md:text-xl font-light leading-relaxed">
+            <p className="text-zinc-500 text-lg md:text-xl font-normal leading-relaxed">
               Every hook is engineered with a <span className="text-white font-medium italic">zero-cost abstraction</span> mindset. We don't just optimize React; we bypass the overhead entirely.
             </p>
           </div>
@@ -91,7 +91,7 @@ export default function StatsSection() {
               <h4 className="text-zinc-500 font-mono text-xs uppercase tracking-[0.2em] font-bold mb-6">
                 {metric.label}
               </h4>
-              <p className="text-zinc-600 text-sm font-light mb-4 leading-relaxed group-hover:text-zinc-400 transition-colors">
+              <p className="text-zinc-600 text-sm font-normal mb-4 leading-relaxed group-hover:text-zinc-400 transition-colors">
                 {metric.description}
               </p>
               <div className="mt-auto pt-4 border-t border-white/[0.04] text-[10px] font-mono text-[#a3ff12]/60 font-bold uppercase tracking-wider">

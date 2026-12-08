@@ -80,7 +80,7 @@ export default function ArchitecturePage() {
             </p>
             <div className="bg-[#08080b] border border-white/[0.06] overflow-hidden">
               <div className="px-4 py-2.5 bg-white/[0.02] border-b border-white/[0.05]">
-                <span className="meta-text !text-[9px] text-zinc-600">implementation</span>
+                <span className="meta-text text-xs text-zinc-600">implementation</span>
               </div>
               <pre className="p-5 overflow-x-auto text-[13px] font-mono text-zinc-400 leading-relaxed">
                 <code>{pattern.code}</code>

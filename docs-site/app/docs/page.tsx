@@ -29,37 +29,37 @@ export default function DocsPage() {
   const totalHooks = HOOKS_DATA.length;
 
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-none">
       {/* ── Hero ── */}
       <div className="mb-16">
         <div className="flex items-center gap-2 mb-6">
-          <span className="text-[10px] font-mono font-semibold text-accent/80 bg-accent/10 border border-accent/20 px-2.5 py-1 uppercase tracking-widest">
+          <span className="text-xs font-mono font-semibold text-accent bg-accent/10 border border-accent/20 px-2.5 py-1 uppercase tracking-widest">
             Getting Started
           </span>
-          <span className="text-[10px] font-mono text-zinc-600">v1.0.4 — Stable</span>
+          <span className="text-xs font-mono text-zinc-400">v1.2.0 — Stable</span>
         </div>
 
         <h1 className="text-4xl font-bold text-white tracking-tight mb-4">
           Introduction
         </h1>
 
-        <p className="text-zinc-400 text-lg leading-relaxed mb-8">
-          <code className="text-zinc-300 text-base font-mono">use-web-kit</code> is a
+        <p className="text-zinc-300 text-lg leading-relaxed mb-8">
+          <code className="text-zinc-200 text-base font-mono">use-web-kit</code> is a
           zero-dependency performance toolkit for React 19 and Next.js 15.{" "}
           {totalHooks} hooks, fully tree-shakeable, SSR-safe, and memory-leak-proof.
         </p>
 
-        <div className="flex items-center gap-3">
+        <div className="not-prose flex flex-wrap items-center gap-3">
           <Link
             href="/docs/api"
-            className="inline-flex items-center gap-2 bg-accent text-black font-semibold text-sm px-4 py-2.5 hover:bg-accent/90 transition-colors rounded-md"
+            className="inline-flex items-center gap-2 bg-accent text-black font-semibold text-sm px-5 py-2.5 hover:bg-accent/90 transition-colors rounded-md"
           >
             Browse {totalHooks} Hooks
             <ArrowRight size={15} />
           </Link>
           <Link
             href="/docs/quick-start"
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 border border-white/10 px-4 py-2.5 hover:bg-white/[0.04] hover:border-white/20 transition-colors rounded-md"
+            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-200 border border-white/15 bg-white/[0.03] px-5 py-2.5 hover:bg-white/[0.07] hover:border-white/25 transition-colors rounded-md"
           >
             Quick Start
           </Link>

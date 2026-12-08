@@ -7,7 +7,7 @@ export default function FrameGraph() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         <div>
           <div className="inline-block px-3 py-1 border border-accent/20 bg-accent/5 mb-6">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] font-semibold text-accent">Telemetry</span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] font-semibold text-accent">Telemetry</span>
           </div>
           <h2 className="text-4xl md:text-5xl display-heading mb-6">Zero-Drop <br />Frame Graph.</h2>
           <p className="text-zinc-500 text-lg leading-relaxed max-w-md">

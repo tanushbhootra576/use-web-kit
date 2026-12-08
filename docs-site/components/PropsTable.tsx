@@ -20,7 +20,7 @@ export default function PropsTable({ columns, data }: PropsTableProps) {
         <thead>
           <tr className="border-b border-white/[0.06]">
             {columns.map((col) => (
-              <th key={col.key} className="px-4 py-3 meta-text !text-[9px] text-zinc-500 bg-white/[0.02] font-semibold">
+              <th key={col.key} className="px-4 py-3 meta-text text-xs text-zinc-500 bg-white/[0.02] font-semibold">
                 {col.label}
               </th>
             ))}

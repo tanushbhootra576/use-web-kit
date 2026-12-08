@@ -22,7 +22,7 @@ export default function HookCard({ hook }: HookCardProps) {
               <div className="w-8 h-8 border border-white/5 flex items-center justify-center bg-white/[0.02]">
                  <Cpu size={14} className="text-zinc-700 group-hover:text-accent transition-colors" />
               </div>
-              <span className="mono-label !text-[8px] text-zinc-600 tracking-[0.3em]">
+              <span className="mono-label text-[11px] text-zinc-600 tracking-[0.3em]">
                 {hook.category}
               </span>
             </div>
@@ -37,7 +37,7 @@ export default function HookCard({ hook }: HookCardProps) {
 
         {/* Description */}
         <div className="flex-grow relative z-10 mb-8">
-          <p className="text-zinc-500 text-sm leading-relaxed font-light line-clamp-2 group-hover:text-zinc-400 transition-colors">
+          <p className="text-zinc-500 text-sm leading-relaxed font-normal line-clamp-2 group-hover:text-zinc-400 transition-colors">
             {hook.description}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function HookCard({ hook }: HookCardProps) {
               <div className="w-1.5 h-1.5 rounded-full bg-white/5" />
               <div className="w-1.5 h-1.5 rounded-full bg-white/5" />
             </div>
-            <span className="mono-label !text-[7px] text-zinc-700">src/hooks/{hook.slug}.ts</span>
+            <span className="mono-label text-[11px] text-zinc-400">src/hooks/{hook.slug}.ts</span>
           </div>
           <div className="p-5 overflow-x-auto no-scrollbar">
             <pre className="text-[11px] leading-relaxed font-mono">
@@ -58,7 +58,7 @@ export default function HookCard({ hook }: HookCardProps) {
                 const isString = line.includes("'") || line.includes('"');
                 return (
                   <div key={i} className="whitespace-pre flex gap-4">
-                    <span className="w-4 text-zinc-800 text-right select-none">{i + 1}</span>
+                    <span className="w-4 text-zinc-500 text-right select-none">{i + 1}</span>
                     <span
                       className={clsx(
                         "transition-colors",
@@ -80,7 +80,7 @@ export default function HookCard({ hook }: HookCardProps) {
           {hook.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[9px] px-2 py-0.5 border border-white/5 bg-white/[0.01] text-zinc-600 uppercase tracking-widest font-mono"
+              className="text-[11px] px-2 py-0.5 border border-white/5 bg-white/[0.01] text-zinc-600 uppercase tracking-widest font-mono"
             >
               {tag}
             </span>

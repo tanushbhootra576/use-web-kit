@@ -47,15 +47,16 @@ export default function Header() {
         {/* ── Left: Logo + Nav ── */}
         <div className="flex items-center gap-10">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className="w-7 h-7 border border-accent/30 flex items-center justify-center transition-all group-hover:border-accent group-hover:shadow-[0_0_12px_rgba(91,227,12,0.25)]">
-                <Cpu size={13} className="text-accent/70 group-hover:text-accent transition-colors" />
-              </div>
-              <div className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-accent rounded-full pulse-subtle" />
+            <div className="w-8 h-8 rounded-lg border border-accent/40 bg-accent/10 flex items-center justify-center transition-all group-hover:border-accent group-hover:bg-accent/15 group-hover:shadow-[0_0_16px_rgba(91,227,12,0.25)]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 5L4 12L8 19" stroke="#5BE30C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M16 5L20 12L16 19" stroke="#5BE30C" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
+              </svg>
             </div>
             <div className="flex flex-col -space-y-0.5">
-              <span className="font-bold tracking-[-0.03em] text-white text-[15px]">use-web-kit</span>
-              <span className="meta-text !text-[8px] text-zinc-600">v1.0.4</span>
+              <span className="font-bold tracking-[-0.02em] text-white text-base">use-web-kit</span>
+              <span className="meta-text text-zinc-400">v1.2.0</span>
             </div>
           </Link>
 
@@ -97,7 +98,7 @@ export default function Header() {
           >
             <Search size={14} className="group-hover:text-accent transition-colors" />
             <span className="hidden sm:inline-block text-[11px] font-mono tracking-tight mr-2">Search</span>
-            <span className="hidden sm:inline-block text-[9px] font-mono px-1.5 py-0.5 border border-white/10 rounded text-zinc-500 bg-white/[0.02]">⌘K</span>
+            <span className="hidden sm:inline-block text-[11px] font-mono px-1.5 py-0.5 border border-white/10 rounded text-zinc-500 bg-white/[0.02]">⌘K</span>
           </button>
 
           {/* Install pill */}
@@ -152,7 +153,7 @@ export default function Header() {
               })}
               <div className="mt-4 pt-4 border-t border-white/[0.06] flex items-center justify-between px-4">
                 <GithubStarButton showCount={false} />
-                <span className="meta-text text-zinc-700">v1.0.4</span>
+                <span className="meta-text text-zinc-400">v1.2.0</span>
               </div>
             </nav>
           </motion.div>

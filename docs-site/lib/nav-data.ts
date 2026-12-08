@@ -12,7 +12,7 @@ export interface NavGroup {
 
 import { HOOKS_DATA } from "./hooks-data";
 
-const hookDomains = ["DOM", "Concurrency", "State", "Pipelines", "BOM"];
+const hookDomains = ["DOM", "Concurrency", "State", "Pipelines", "BOM", "AI", "Experimental"];
 
 const dynamicHookGroups: NavGroup[] = hookDomains.map(domain => {
   const hooks = HOOKS_DATA.filter(h => h.domain === domain).sort((a, b) => a.name.localeCompare(b.name));

@@ -110,7 +110,7 @@ function SpotlightCard({ prop, index }: { prop: ValueProp; index: number }) {
         <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 tracking-tight leading-tight">
           {prop.title}
         </h3>
-        <p className="text-zinc-500 text-base md:text-lg leading-relaxed font-light max-w-sm group-hover:text-zinc-300 transition-colors duration-500">
+        <p className="text-zinc-500 text-base md:text-lg leading-relaxed font-normal max-w-sm group-hover:text-zinc-300 transition-colors duration-500">
           {prop.desc}
         </p>
       </div>
