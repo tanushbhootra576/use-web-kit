@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs/quick-start",
     "/docs/installation",
     "/docs/playground",
+    "/sandbox",
     "/docs/examples",
     "/docs/performance",
     "/docs/usage",
